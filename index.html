@@ -170,7 +170,8 @@
   @media (min-width: 900px) { .dots { display: none; } }
 
   /* отдельные услуги */
-  .shop { display: grid; gap: 20px; }
+  .shop { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .shop > * { min-width: 0; }
   @media (min-width: 900px) { .shop { grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; align-items: start; } }
   .list { overflow: hidden; border-radius: var(--r-card); background: var(--white); box-shadow: var(--shadow); }
   .svc { transition: background-color .2s; }
@@ -236,11 +237,19 @@
   .o-gh b { flex: 1; min-width: 0; color: var(--navy); font-size: 16px; font-weight: 700; line-height: 1.3; }
   .o-line { padding: 12px 0 14px; box-shadow: 0 -1px 0 var(--hair); }
   .o-lh { display: flex; align-items: center; gap: 8px; }
-  .o-lh > div { flex: 1; min-width: 0; }
+  .o-lh > .o-name { flex: 1; min-width: 0; }
   .o-name { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; }
   .o-qty { color: var(--muted); font-size: 15px; }
   .o-lh > .ico { width: 18px; height: 18px; color: var(--c); }
   .o-sum { color: var(--navy); font-size: 16px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .o-qrow { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+  .o-qrow button { flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--fill); color: var(--navy); font-size: 22px; line-height: 1; }
+  .o-qrow button:disabled { opacity: .35; cursor: default; }
+  .o-qin { flex: 1; width: 100%; min-width: 0; height: 44px; border: 0; border-radius: 12px; background: var(--white); box-shadow: inset 0 0 0 1.5px var(--navy);
+    color: var(--navy); font-size: 17px; font-weight: 700; text-align: center; outline: none; font-variant-numeric: tabular-nums; }
+  .o-qin:focus { box-shadow: inset 0 0 0 2px var(--navy), 0 0 0 4px rgba(10, 20, 48, .12); }
+  .o-unit { min-width: 0; margin-left: 4px; overflow: hidden; color: var(--muted); font-size: 15px; white-space: nowrap; text-overflow: ellipsis; }
+  .o-err { margin-top: 6px; color: #B3261E; font-size: 15px; font-weight: 600; }
   .x { display: grid; place-items: center; width: 44px; height: 44px; margin: -6px -10px -6px 0; border-radius: 12px; color: #8E8E93; }
   .x:hover { background: var(--tint); color: var(--navy); }
   .x svg { width: 18px; height: 18px; }
@@ -257,11 +266,19 @@
   .up { margin-top: 18px; }
   .up:empty { display: none; }
   .up p { margin: 0 0 8px; color: var(--muted); font-size: 15px; }
-  .up-c { display: flex; flex-wrap: wrap; gap: 8px; }
-  .up-c button { min-height: 44px; padding: 8px 14px; border-radius: 999px; background: var(--white); box-shadow: inset 0 0 0 1.5px var(--hair);
-    color: var(--navy); font-size: 15px; font-weight: 600; line-height: 1.3; text-align: left; }
-  .up-c button:hover { box-shadow: inset 0 0 0 1.5px var(--navy); }
-  .up-c small { color: var(--muted); font-size: 15px; font-weight: 500; white-space: nowrap; }
+  .up-row { padding: 12px 0 4px; box-shadow: 0 -1px 0 var(--hair); }
+  .up-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .up-top b { color: var(--ink); font-size: 16px; font-weight: 600; line-height: 1.3; }
+  .up-top small { color: var(--muted); font-size: 15px; white-space: nowrap; }
+  .up-add { display: flex; gap: 8px; margin-top: 8px; }
+  .up-in { flex: 1; min-width: 0; height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: var(--alt); color: var(--navy);
+    font-size: 17px; font-weight: 700; text-align: center; outline: none; font-variant-numeric: tabular-nums; }
+  .up-in::placeholder { color: #8E8E93; font-weight: 500; }
+  .up-in:focus { background: var(--white); box-shadow: inset 0 0 0 2px var(--navy); }
+  .order .up-add .btn { flex: none; width: auto; min-height: 44px; padding: 0 18px; font-size: 15px; }
+  .up-hint { margin-top: 6px; color: var(--muted); font-size: 15px; }
+  .up-hint.bad { color: #B3261E; font-weight: 600; }
+  .btn:disabled { opacity: .4; pointer-events: none; }
   .total { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 18px 0 14px; padding-top: 16px; box-shadow: 0 -1px 0 var(--hair); }
   .total span { font-weight: 600; }
   .total b { color: var(--navy); font-size: 30px; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
@@ -546,7 +563,7 @@ function startApp() {
       lines = lines.filter((l) => l.pkg !== id);
       toast(`Пакет «${name}» убран из заказа`);
     } else {
-      bItems(pi, k).forEach((x) => { const l = { id: ++uid, p: pi, s: x.s, o: x.o, q: x.q, link: "", touched: false, pkg: id }; adopt(l); lines.push(l); });
+      bItems(pi, k).forEach((x) => { const l = { id: ++uid, p: pi, s: x.s, o: x.o, q: x.q, orig: x.q, link: "", touched: false, pkg: id }; adopt(l); lines.push(l); });
       toast(`Пакет «${name}» в заказе. Итого ${money(total())}`);
     }
     update();
@@ -562,11 +579,15 @@ function startApp() {
   function step(p, si, dir) {
     const s = S(p, si);
     if (!solo(p, si)) { if (dir > 0) addSolo(p, si, s.min); update(); return; }
-    const l = solo(p, si), base = l.q || s.min;
-    const st = niceStep(dir > 0 ? base : Math.max(1, base - 1));
+    stepLine(solo(p, si), dir);
+  }
+  function stepLine(l, dir) {
+    const s = svcOf(l), base = l.q || s.min, st = niceStep(dir > 0 ? base : Math.max(1, base - 1));
     l.q = clamp(s, Math.round((base + dir * st) / st) * st);
     update();
   }
+  const groupSum = (g) => g.lines.reduce((a, l) => a + (lineOk(l) ? priceOf(svcOf(l), l.q) : 0), 0);
+  const changed = (g) => g.lines.some((l) => l.orig != null && l.q !== l.orig);
   function update() { syncList(); syncBundles(); renderOrder(); renderBar(); }
 
   // ---------- переключатель соцсетей ----------
@@ -680,9 +701,15 @@ function startApp() {
     return `<div class="o-line" data-line="${l.id}">
       <div class="o-lh">
         ${own ? `<span class="ico" style="--m:${ICON(p.icon)};--c:${p.color}" title="${esc(p.name)}"></span>` : ""}
-        <div><span class="o-name">${esc(t)}</span><span class="o-qty"></span></div>
+        <span class="o-name">${esc(t)}</span>
         ${own ? `<span class="o-sum"></span><button type="button" class="x" data-rm="${l.id}" aria-label="Убрать ${esc(t)}">${SVG.x}</button>` : ""}
       </div>
+      <div class="o-qrow">
+        <button type="button" class="o-m" data-step="-1" aria-label="Меньше">−</button>
+        <input class="o-qin" data-qty="${l.id}" type="text" inputmode="numeric" autocomplete="off" aria-label="Количество: ${esc(t)}">
+        <button type="button" class="o-p" data-step="1" aria-label="Больше">+</button>
+      </div>
+      <div class="o-err" hidden></div>
       <input class="o-link" data-link="${l.id}" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
         placeholder="${esc(s.link || "Ссылка")}" aria-label="${esc(linkLabel(s))}: ${esc(t)}" value="${esc(l.link)}">
     </div>`;
@@ -698,7 +725,7 @@ function startApp() {
         const p = PL[gr.p], icon = `<span class="ico" style="--m:${ICON(p.icon)};--c:${p.color}"></span>`;
         if (gr.pkg) {
           const k = +gr.pkg.split(":")[1], b = p.bundles[k];
-          return `<div class="o-group"><div class="o-gh">${icon}<b>Пакет «${esc(b.name)}», ${esc(p.name)}</b><span class="o-sum">${money(bPrice(gr.p, k))}</span><button type="button" class="x" data-rmb="${gr.pkg}" aria-label="Убрать пакет ${esc(b.name)}">${SVG.x}</button></div>${gr.lines.map((l) => lineHTML(l, false)).join("")}</div>`;
+          return `<div class="o-group"><div class="o-gh">${icon}<b data-gt="${gr.pkg}"></b><span class="o-sum" data-gsum="${gr.pkg}"></span><button type="button" class="x" data-rmb="${gr.pkg}" aria-label="Убрать пакет ${esc(b.name)}">${SVG.x}</button></div>${gr.lines.map((l) => lineHTML(l, false)).join("")}</div>`;
         }
         return `<div class="o-group">${gr.lines.map((l) => lineHTML(l, true)).join("")}</div>`;
       }).join("");
@@ -711,8 +738,19 @@ function startApp() {
     lines.forEach((l) => {
       const el = $(`[data-line="${l.id}"]`); if (!el) return;
       const s = svcOf(l), ok = lineOk(l);
-      el.querySelector(".o-qty").textContent = ok ? `${fmt(l.q)}${NB}${plural(l.q, s.unit)}` : `от ${fmt(s.min)} до ${fmt(s.max)}`;
+      const qi = el.querySelector(".o-qin");
+      if (document.activeElement !== qi) qi.value = l.q ? fmt(l.q) : "";
+      el.querySelector(".o-m").disabled = l.q <= s.min;
+      el.querySelector(".o-p").disabled = l.q >= s.max;
+      const err = el.querySelector(".o-err");
+      err.hidden = ok;
+      if (!ok) err.textContent = !l.q ? `Напишите от ${fmt(s.min)} до ${fmt(s.max)}` : l.q < s.min ? `Минимум ${fmt(s.min)}${NB}${plural(s.min, s.unit)}` : `Максимум ${fmt(s.max)}${NB}${plural(s.max, s.unit)}`;
       const sum = el.querySelector(".o-sum"); if (sum) sum.textContent = ok ? money(priceOf(s, l.q)) : "—";
+    });
+    gs.filter((x) => x.pkg).forEach((x) => {
+      const p = PL[x.p], b = p.bundles[+x.pkg.split(":")[1]];
+      const t = $(`[data-gt="${x.pkg}"]`); if (t) t.textContent = `Пакет «${b.name}», ${p.name}${changed(x) ? ", изменён" : ""}`;
+      const sm = $(`[data-gsum="${x.pkg}"]`); if (sm) sm.textContent = money(groupSum(x));
     });
     if (C.gift && !g) {
       const t = total(), left = Math.max(0, C.gift.from - t);
@@ -722,18 +760,42 @@ function startApp() {
     $("#o-total").textContent = money(total());
     renderUpsell();
   }
+  let upKey = "";
   function renderUpsell() {
     const box = $("#o-up");
-    if (!lines.length) { box.innerHTML = ""; return; }
+    if (!lines.length) { box.innerHTML = ""; upKey = ""; return; }
     const taken = (s) => lines.some((l) => l.p === pi && l.s === s);
     const keys = new Set(lines.filter((l) => l.p === pi).map((l) => lkey(l.p, l.s)));
     const free = PL[pi].services.map((_, s) => s).filter((s) => !taken(s));
     const same = free.filter((s) => keys.has(lkey(pi, s)));
     const pick = (same.length ? same : free).slice(0, 2);
-    box.innerHTML = pick.length ? `<p>${same.length ? "С этим часто берут" : "Добавить к заказу"}</p><div class="up-c">${pick.map((s) => {
-      const sv = S(pi, s), [pr, u] = unitParts(sv);
-      return `<button type="button" data-up="${s}">+ ${esc(sv.name)} <small>${pr} ${u}</small></button>`;
-    }).join("")}</div>` : "";
+    const key = pi + "|" + pick.join(",") + "|" + same.length;
+    if (key === upKey) return;
+    upKey = key;
+    box.innerHTML = pick.length ? `<p>${same.length ? "С этим часто берут" : "Добавить к заказу"}</p>${pick.map((si) => {
+      const sv = S(pi, si), [pr, u] = unitParts(sv), dq = defQty(sv);
+      return `<div class="up-row" data-up="${si}">
+        <div class="up-top"><b>${esc(sv.name)}</b><small>${pr} ${u}</small></div>
+        <div class="up-add">
+          <input class="up-in" type="text" inputmode="numeric" autocomplete="off" placeholder="${fmt(dq)}" aria-label="Сколько нужно: ${esc(sv.name)}">
+          <button type="button" class="btn btn-line up-btn">Добавить</button>
+        </div>
+        <div class="up-hint">${fmt(dq)}${NB}${plural(dq, sv.unit)} за ${money(priceOf(sv, dq))}</div>
+      </div>`;
+    }).join("")}` : "";
+    typo(box);
+  }
+  function upState(row) {
+    const sv = S(pi, +row.dataset.up), d = row.querySelector(".up-in").value.replace(/\D/g, "");
+    const q = d ? +d : defQty(sv);
+    return { sv, q, ok: q >= sv.min && q <= sv.max };
+  }
+  function upAdd(row) {
+    const { sv, q, ok } = upState(row);
+    if (!ok) return;
+    addSolo(pi, +row.dataset.up, q);
+    toast(`${sv.name}: ${fmt(q)} в заказе`);
+    update();
   }
   function orderLabel() {
     const pk = new Set(lines.filter((l) => l.pkg).map((l) => l.pkg)).size, so = lines.filter((l) => !l.pkg).length, parts = [];
@@ -748,7 +810,7 @@ function startApp() {
     let n = 0;
     groups().forEach((g) => {
       const p = PL[g.p];
-      if (g.pkg) { const k = +g.pkg.split(":")[1]; out.push(`${p.name}, пакет «${p.bundles[k].name}», ${money(bPrice(g.p, k))}:`); }
+      if (g.pkg) { const k = +g.pkg.split(":")[1]; out.push(`${p.name}, пакет «${p.bundles[k].name}»${changed(g) ? " (изменён)" : ""}, ${money(groupSum(g))}:`); }
       else out.push(`${p.name}:`);
       g.lines.forEach((l) => {
         const s = svcOf(l);
@@ -816,13 +878,48 @@ function startApp() {
     e.preventDefault(); e.target.blur(); openKey = null; ownKey = null; setTimeout(update, 0);
   });
 
+  const lineOf = (el) => { const box = el.closest("[data-line]"); return box ? lines.find((x) => x.id === +box.dataset.line) : null; };
   $("#order").addEventListener("click", (e) => {
     const rm = e.target.closest("[data-rm]"); if (rm) { removeLine(+rm.dataset.rm); return; }
     const rmb = e.target.closest("[data-rmb]"); if (rmb) { removeBundle(rmb.dataset.rmb); return; }
-    const up = e.target.closest("[data-up]");
-    if (up) { addSolo(pi, +up.dataset.up); update(); }
+    const st = e.target.closest("[data-step]"); if (st) { const l = lineOf(st); if (l) stepLine(l, +st.dataset.step); return; }
+    const ub = e.target.closest(".up-btn"); if (ub) { upAdd(ub.closest(".up-row")); }
+  });
+  $("#order").addEventListener("focusin", (e) => { if (e.target.classList.contains("o-qin")) { const l = lineOf(e.target); if (l) l.prev = l.q; } });
+  $("#order").addEventListener("focusout", (e) => {
+    if (!e.target.classList.contains("o-qin")) return;
+    const l = lineOf(e.target); if (!l) return;
+    const s = svcOf(l);
+    if (!l.q) l.q = l.prev || defQty(s);
+    const q = clamp(s, l.q);
+    if (q !== l.q) toast(q === s.min ? `Минимальный заказ: ${fmt(s.min)}${NB}${plural(s.min, s.unit)}` : `Максимальный заказ: ${fmt(s.max)}${NB}${plural(s.max, s.unit)}`);
+    l.q = q;
+    e.target.value = fmt(q);
+    setTimeout(update, 0);
+  });
+  $("#order").addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    if (e.target.classList.contains("o-qin")) { e.preventDefault(); e.target.blur(); }
+    if (e.target.classList.contains("up-in")) { e.preventDefault(); upAdd(e.target.closest(".up-row")); }
   });
   $("#order").addEventListener("input", (e) => {
+    if (e.target.classList.contains("o-qin")) {
+      const l = lineOf(e.target); if (!l) return;
+      const d = e.target.value.replace(/\D/g, "").slice(0, 7);
+      e.target.value = d ? fmt(+d) : "";
+      l.q = d ? +d : 0;
+      update();
+      return;
+    }
+    if (e.target.classList.contains("up-in")) {
+      const row = e.target.closest(".up-row"), d = e.target.value.replace(/\D/g, "").slice(0, 7);
+      e.target.value = d ? fmt(+d) : "";
+      const { sv, q, ok } = upState(row), h = row.querySelector(".up-hint");
+      h.classList.toggle("bad", !ok);
+      h.textContent = ok ? `${fmt(q)}${NB}${plural(q, sv.unit)} за ${money(priceOf(sv, q))}` : q < sv.min ? `Минимум ${fmt(sv.min)}${NB}${plural(sv.min, sv.unit)}` : `Максимум ${fmt(sv.max)}${NB}${plural(sv.max, sv.unit)}`;
+      row.querySelector(".up-btn").disabled = !ok;
+      return;
+    }
     const id = e.target.dataset.link; if (!id) return;
     if (id === "gift") { gift.link = e.target.value; gift.touched = true; }
     else { const l = lines.find((x) => x.id === +id); if (!l) return; l.link = e.target.value; l.touched = true; mirrorFrom(l); }
