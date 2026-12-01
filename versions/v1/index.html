@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Продвижение в социальных сетях: прайс-лист</title>
+<meta name="description" content="Подписчики, лайки, просмотры и комментарии для Instagram, TikTok и Telegram. Соберите заказ — цена посчитается сразу, заказ откроется в WhatsApp.">
+<meta name="theme-color" content="#EEF0F4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EEF0F4;
+    --surface: #FFFFFF;
+    --ink: #16171D;
+    --muted: #6A6E7C;
+    --line: #E1E3EA;
+    --wa: #25D366;
+    --wa-ink: #05361B;
+    --pc: #D62976;            /* цвет выбранной соцсети */
+    --display: "Dela Gothic One", "Arial Black", sans-serif;
+    --text: "Onest", system-ui, -apple-system, sans-serif;
+    --ease: cubic-bezier(.2, .8, .2, 1);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 var(--text); -webkit-font-smoothing: antialiased; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; background: none; border: 0; padding: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--pc); outline-offset: 3px; border-radius: 8px; }
+  .wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 16px; }
+  @media (min-width: 700px) { .wrap { padding: 0 28px; } }
+
+  .ico { display: inline-block; flex: none; width: 20px; height: 20px; background: currentColor;
+    -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+
+  /* ---------- шапка ---------- */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; padding-bottom: 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 17px; }
+  .mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--ink); color: #fff; font: 22px/1 var(--display); }
+  .ask { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 99px; background: var(--surface);
+    text-decoration: none; font-weight: 600; font-size: 14px; border: 1px solid var(--line); }
+  .ask .ico { width: 16px; height: 16px; color: #1DA851; }
+  .ask:hover { border-color: #c9ccd6; }
+
+  .intro { padding-top: 12px; padding-bottom: 28px; }
+  h1 { font: 400 clamp(32px, 7.4vw, 64px)/1.02 var(--display); letter-spacing: -.01em; margin: 0 0 16px; max-width: 14ch; }
+  .lead { margin: 0; color: var(--muted); font-size: 17px; max-width: 54ch; }
+  @media (max-width: 520px) { .lead { font-size: 15.5px; } }
+
+  /* ---------- магазин ---------- */
+  .shop { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding-bottom: 56px; }
+  .shop > * { min-width: 0; }
+  @media (min-width: 940px) { .shop { grid-template-columns: minmax(0, 1fr) 420px; gap: 28px; align-items: start; } }
+
+  /* вкладки соцсетей */
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 6px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); }
+  .tab { display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; border-radius: 14px; font-weight: 600; font-size: 15px;
+    color: var(--muted); transition: background .25s var(--ease), color .25s var(--ease); }
+  .tab .ico { width: 20px; height: 20px; color: var(--c); transition: color .25s var(--ease); }
+  .tab:hover { color: var(--ink); background: #F4F5F8; }
+  .tab[aria-selected="true"] { background: var(--c); color: #fff; }
+  .tab[aria-selected="true"] .ico { color: #fff; }
+  .tab .n { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; background: var(--c); color: #fff; font-size: 12px; font-weight: 700; }
+  .tab[aria-selected="true"] .n { background: #fff; color: var(--c); }
+  @media (max-width: 380px) { .tab { font-size: 14px; gap: 6px; } }
+
+  /* список услуг — это и есть прайс */
+  .menu-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 26px 4px 10px; }
+  .menu-h h2 { margin: 0; font-size: 15px; font-weight: 600; color: var(--muted); }
+  .menu-h a { font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  .services { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+  .services li + li { border-top: 1px solid var(--line); }
+  .svc { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 14px; width: 100%;
+    padding: 16px 18px; text-align: left; transition: background .2s var(--ease), box-shadow .2s var(--ease); }
+  .svc:hover { background: #F7F8FA; }
+  .box { position: relative; width: 24px; height: 24px; border-radius: 8px; border: 2px solid #C9CCD6; transition: background .15s, border-color .15s; }
+  .box::after { content: ""; position: absolute; left: 6px; top: 2px; width: 6px; height: 11px; border: solid #fff; border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg) scale(0); transition: transform .15s var(--ease); }
+  .svc[aria-checked="true"] .box { background: var(--pc); border-color: var(--pc); }
+  .svc[aria-checked="true"] .box::after { transform: rotate(45deg) scale(1); }
+  .svc.active { background: color-mix(in srgb, var(--pc) 7%, #fff); box-shadow: inset 4px 0 0 var(--pc); }
+  .s-name { display: block; font-weight: 600; font-size: 16px; line-height: 1.3; }
+  .s-note { display: block; font-size: 13.5px; color: var(--muted); margin-top: 3px; }
+  .s-price { text-align: right; white-space: nowrap; }
+  .s-price b { display: block; font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .s-price small { font-size: 12.5px; color: var(--muted); }
+
+  /* ---------- панель заказа ---------- */
+  .panel { border-radius: 30px; background: var(--surface); border: 1px solid var(--line); overflow: hidden; scroll-margin-top: 12px;
+    box-shadow: 0 24px 60px -30px color-mix(in srgb, var(--pc) 55%, transparent); }
+
+  .display { background: var(--pc); color: #fff; padding: 22px 22px 22px; scroll-margin-top: 12px; transition: background .35s var(--ease); }
+  .d-head { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
+  .d-head .ico { width: 18px; height: 18px; }
+  .empty { display: none; padding: 30px 0 14px; font-size: 17px; font-weight: 600; }
+  .empty small { display: block; font-weight: 400; font-size: 14.5px; opacity: .8; margin-top: 4px; }
+  .panel.is-empty .empty { display: block; }
+  .panel.is-empty .editor, .panel.is-empty .check { display: none; }
+
+  .opts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .opts:empty { display: none; }
+  .opt-b { padding: 9px 14px; border-radius: 99px; background: rgba(255,255,255,.14); color: #fff; font-weight: 600; font-size: 14.5px; transition: background .15s, color .15s; }
+  .opt-b:hover { background: rgba(255,255,255,.24); }
+  .opt-b[aria-checked="true"] { background: #fff; color: var(--pc); }
+
+  .counter { height: 84px; display: flex; align-items: center; margin-top: 14px; }
+  .qty { width: 100%; padding: 0; border: 0; background: none; color: #fff; outline: none; cursor: pointer;
+    font: 400 var(--qs, 76px)/1 var(--display); letter-spacing: -.02em; }
+  [data-platform="tiktok"] .qty { text-shadow: -2px -1px 0 #25F4EE, 2px 1px 0 #FE2C55; }
+  .q-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; }
+  .unit { font-size: 17px; font-weight: 600; }
+  .steps { display: flex; gap: 8px; }
+  .step { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,.16); color: #fff; font-size: 24px; line-height: 1; transition: background .15s; }
+  .step:hover { background: rgba(255,255,255,.26); }
+  .step:active { transform: scale(.94); }
+  .step:disabled { opacity: .35; pointer-events: none; }
+
+  .range { margin-top: 18px; }
+  .range input { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; margin: 0; cursor: pointer; }
+  .range input::-webkit-slider-runnable-track { height: 6px; border-radius: 99px; background: linear-gradient(to right, #fff var(--fill, 50%), rgba(255,255,255,.25) var(--fill, 50%)); }
+  .range input::-moz-range-track { height: 6px; border-radius: 99px; background: rgba(255,255,255,.25); }
+  .range input::-moz-range-progress { height: 6px; border-radius: 99px; background: #fff; }
+  .range input::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+  .range input::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+  .range input:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  .scale { display: flex; justify-content: space-between; font-size: 12.5px; opacity: .75; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+  .packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+  .pack { padding: 10px 6px 9px; border-radius: 14px; background: rgba(255,255,255,.14); color: #fff; text-align: center; transition: background .15s, color .15s; }
+  .pack:hover { background: rgba(255,255,255,.24); }
+  .pack b { display: block; font: 400 17px/1.15 var(--display); }
+  .pack small { display: block; font-size: 12.5px; opacity: .82; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .pack[aria-pressed="true"] { background: #fff; color: var(--pc); }
+  .pack[aria-pressed="true"] small { opacity: 1; color: var(--muted); }
+
+  /* своё количество: длинная сплошная кнопка → поле ввода */
+  .own { margin-top: 8px; }
+  .own-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 54px; border-radius: 14px;
+    background: rgba(0,0,0,.22); color: #fff; font-weight: 700; font-size: 16px; transition: background .15s; }
+  .own-btn:hover { background: rgba(0,0,0,.3); }
+  .own-btn svg { width: 18px; height: 18px; }
+  .own-field { display: none; align-items: center; gap: 10px; height: 54px; padding: 0 8px 0 16px; border-radius: 14px; background: #fff; color: var(--ink); }
+  .own.open .own-btn { display: none; }
+  .own.open .own-field { display: flex; }
+  .own-field input { flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: none; font: 400 20px/1 var(--display); color: var(--ink); }
+  .own-field input::placeholder { font: 500 15px/1 var(--text); color: #9A9EAB; }
+  .own-field span { color: var(--muted); font-size: 14.5px; white-space: nowrap; }
+  .own-field button { height: 40px; padding: 0 14px; border-radius: 10px; background: var(--pc); color: #fff; font-weight: 700; font-size: 14.5px; }
+
+  /* ---------- чек ---------- */
+  .check { padding: 20px 22px 22px; }
+  .check h3 { margin: 0 0 10px; font-size: 16px; font-weight: 700; }
+  .check-note { margin: -6px 0 12px; font-size: 13.5px; color: var(--muted); }
+  .lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .line { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; transition: box-shadow .2s var(--ease), background .2s var(--ease); }
+  .line-top { display: grid; grid-template-columns: minmax(0, 1fr) auto 40px; align-items: center; gap: 4px; }
+  .line-main { display: block; padding: 11px 6px 8px 14px; text-align: left; min-width: 0; }
+  .line .link { display: block; width: calc(100% - 24px); height: 46px; margin: 0 12px 12px; font-size: 15px; }
+  .line-main b { display: block; font-weight: 600; font-size: 15px; line-height: 1.3; }
+  .line-main span { display: block; font-size: 13.5px; color: var(--muted); }
+  .line-sum { font-weight: 700; font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .line-x { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; color: #9A9EAB; font-size: 20px; line-height: 1; }
+  .line-x:hover { color: #B4232F; background: #FBEFF0; }
+  .line.active { background: color-mix(in srgb, var(--pc) 7%, #fff); box-shadow: inset 4px 0 0 var(--pc); }
+  .line.bad .line-main span { color: #B4232F; }
+
+  .sugg { margin-top: 14px; }
+  .sugg:empty { display: none; }
+  .sugg p { margin: 0 0 8px; font-size: 13.5px; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 99px; border: 1.5px dashed color-mix(in srgb, var(--pc) 55%, #fff);
+    color: var(--pc); font-weight: 600; font-size: 14px; transition: background .15s; }
+  .chip:hover { background: color-mix(in srgb, var(--pc) 8%, #fff); }
+  .chip { text-align: left; }
+  .chip small { color: var(--muted); font-weight: 500; white-space: nowrap; }
+
+  .link { width: 100%; height: 50px; padding: 0 16px; border-radius: 14px; border: 1.5px solid var(--line); background: #F7F8FA; font-size: 15.5px; outline: none; transition: border-color .15s, background .15s; }
+  .link::placeholder { color: #9A9EAB; }
+  .link:focus { border-color: var(--pc); background: #fff; }
+
+  .sum { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin: 20px 0 18px; padding-top: 18px; border-top: 1px dashed #CDD0D9; }
+  .sum span { font-weight: 600; padding-bottom: 6px; }
+  .sum span small { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
+  .sum strong { font: 400 clamp(30px, 8vw, 38px)/1 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .cta { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 58px; border-radius: 18px;
+    background: var(--wa); color: var(--wa-ink); font-weight: 700; font-size: 17px; text-decoration: none; transition: filter .15s, transform .1s; }
+  .cta .ico { width: 22px; height: 22px; }
+  .cta:hover { filter: brightness(1.06); }
+  .cta:active { transform: scale(.985); }
+  .cta[aria-disabled="true"] { background: #E3E5EB; color: #8D91A0; pointer-events: none; }
+  .err { margin: 10px 0 0; font-size: 14px; color: #B4232F; font-weight: 600; text-align: center; }
+  .err:empty { display: none; }
+  .copy { display: block; margin: 12px auto 0; font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+  .copy:hover { color: var(--ink); }
+
+  /* ---------- весь прайс ---------- */
+  .all { padding-top: 24px; padding-bottom: 56px; }
+  h2.big { font: 400 clamp(26px, 5vw, 40px)/1.05 var(--display); margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 22px; }
+  .cols { display: grid; gap: 14px; }
+  @media (min-width: 860px) { .cols { grid-template-columns: repeat(3, 1fr); align-items: start; } }
+  .col { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 8px 0 6px; }
+  .col h3 { display: flex; align-items: center; gap: 10px; margin: 0; padding: 12px 18px 10px; font-size: 17px; font-weight: 700; }
+  .col h3 .ico { color: var(--c); width: 22px; height: 22px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: 100%; padding: 10px 18px; text-align: left; font-size: 15px; }
+  .row:hover { background: #F5F6F9; }
+  .row span:first-child { min-width: 0; }
+  .row b { white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .row b small { font-weight: 400; color: var(--muted); font-size: 13px; }
+
+  /* ---------- как заказать ---------- */
+  .how { padding-bottom: 56px; }
+  .how ol { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 14px; counter-reset: s; }
+  @media (min-width: 860px) { .how ol { grid-template-columns: repeat(3, 1fr); } }
+  .how li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; font-size: 15.5px; }
+  .how li::before { content: counter(s); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font: 400 18px/1 var(--display); }
+  .how li b { display: block; margin-bottom: 2px; }
+  .how li span { color: var(--muted); }
+
+  footer { padding-bottom: 110px; color: var(--muted); font-size: 14px; }
+  footer .wrap { border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+  @media (min-width: 940px) { footer { padding-bottom: 36px; } }
+
+  /* ---------- нижняя панель (телефон) ---------- */
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.94);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid var(--line);
+    transform: translateY(110%); transition: transform .3s var(--ease); }
+  .bar.show { transform: none; }
+  .bar-info { flex: 1; min-width: 0; }
+  .bar-info strong { display: block; font: 400 22px/1.1 var(--display); white-space: nowrap; }
+  .bar-info span { display: block; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar .cta { width: auto; height: 50px; padding: 0 20px; font-size: 16px; border-radius: 15px; }
+  @media (min-width: 940px) { .bar { display: none; } }
+
+  .toast { position: fixed; left: 50%; top: 18px; z-index: 30; transform: translate(-50%, -150%); max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 14px;
+    background: var(--ink); color: #fff; font-weight: 600; font-size: 14.5px; transition: transform .3s var(--ease); }
+  .toast.show { transform: translate(-50%, 0); }
+</style>
+</head>
+<body data-platform="instagram">
+
+<header class="wrap top">
+  <a class="brand" href="#"><span class="mark" aria-hidden="true">+</span><span id="brand"></span></a>
+  <a class="ask" id="ask" target="_blank" rel="noopener"><span class="ico" data-icon="whatsapp"></span>Задать вопрос</a>
+</header>
+
+<section class="wrap intro">
+  <h1>Продвижение в социальных сетях</h1>
+  <p class="lead">Instagram, TikTok и Telegram. Отметьте одну или несколько услуг и выберите количество: цена посчитается сразу, а заказ откроется в WhatsApp готовым сообщением.</p>
+</section>
+
+<main class="wrap shop">
+  <div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Соцсеть"></div>
+    <div class="menu-h"><h2 id="menu-title">Услуги</h2><a href="#price">Весь прайс</a></div>
+    <ul class="services" id="services" aria-labelledby="menu-title"></ul>
+  </div>
+
+  <aside class="panel" id="panel" aria-label="Ваш заказ">
+    <div class="display" id="display">
+      <div class="d-head"><span class="ico" id="d-ico"></span><span id="d-name"></span></div>
+      <div class="empty">Отметьте услугу в списке<small>Можно выбрать сразу несколько</small></div>
+      <div class="editor">
+        <div class="opts" id="opts" role="radiogroup" aria-label="Вариант"></div>
+        <div class="counter"><input class="qty" id="qty" type="text" readonly tabindex="-1" aria-label="Количество" aria-describedby="unit"></div>
+        <div class="q-row">
+          <div class="unit" id="unit"></div>
+          <div class="steps">
+            <button class="step" id="minus" type="button" aria-label="Уменьшить">−</button>
+            <button class="step" id="plus" type="button" aria-label="Увеличить">+</button>
+          </div>
+        </div>
+        <div class="range">
+          <input id="slider" type="range" min="0" max="1000" step="1" aria-label="Количество, ползунок">
+          <div class="scale"><span id="s-min"></span><span id="s-max"></span></div>
+        </div>
+        <div class="packs" id="packs" role="group" aria-label="Готовые пакеты"></div>
+        <div class="own" id="own">
+          <button class="own-btn" id="own-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            Выбрать своё количество
+          </button>
+          <div class="own-field">
+            <input id="own-in" type="text" inputmode="numeric" autocomplete="off" aria-label="Своё количество">
+            <span id="own-unit"></span>
+            <button type="button" id="own-ok">Готово</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="check">
+      <h3>Ваш заказ</h3>
+      <p class="check-note">У каждой услуги своя ссылка. Можно прислать её позже в чате.</p>
+      <ul class="lines" id="lines"></ul>
+      <div class="sugg" id="sugg"></div>
+      <div class="sum"><span>К оплате<small id="sum-n"></small></span><strong id="total"></strong></div>
+      <a class="cta" id="wa" target="_blank" rel="noopener"><span class="ico" data-icon="whatsapp"></span>Заказать в WhatsApp</a>
+      <p class="err" id="err" role="status"></p>
+      <button class="copy" id="copy" type="button">Скопировать заказ</button>
+    </div>
+  </aside>
+</main>
+
+<section class="wrap all" id="price">
+  <h2 class="big">Весь прайс</h2>
+  <p class="sub">Цены за 100 штук. Нажмите на услугу, чтобы добавить её в заказ.</p>
+  <div class="cols" id="cols"></div>
+</section>
+
+<section class="wrap how">
+  <h2 class="big">Как заказать</h2>
+  <ol>
+    <li><div><b>Отметьте услуги и количество</b><span>Готовый пакет или своё число. Можно взять несколько услуг сразу.</span></div></li>
+    <li><div><b>Нажмите «Заказать в WhatsApp»</b><span>Откроется чат с уже написанным сообщением о заказе.</span></div></li>
+    <li><div><b>Отправьте сообщение</b><span>Мы ответим, подтвердим заказ и подскажем, как оплатить.</span></div></li>
+  </ol>
+</section>
+
+<footer><div class="wrap"><span id="copy-y"></span><span>Цены в тенге</span></div></footer>
+
+<div class="bar" id="bar" aria-hidden="true">
+  <div class="bar-info"><strong id="bar-total"></strong><span id="bar-what"></span></div>
+  <a class="cta" id="bar-wa" target="_blank" rel="noopener" tabindex="-1"><span class="ico" data-icon="whatsapp"></span>Заказать</a>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+function startApp() {
+  const C = window.PRICE_CONFIG;
+  const $ = (id) => document.getElementById(id);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ICON = (slug) => `url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/${slug}.svg)`;
+  const fmt = (n) => Math.round(n).toLocaleString("ru-RU");
+  const fmt1 = (n) => n.toLocaleString("ru-RU", { maximumFractionDigits: 1 });
+  const money = (n) => fmt(n) + " " + C.currency;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const plural = (n, f) => {
+    if (!f) return "шт";
+    const a = n % 10, b = n % 100;
+    return a === 1 && b !== 11 ? f[0] : a >= 2 && a <= 4 && (b < 12 || b > 14) ? f[1] : f[2];
+  };
+  const waLink = (text) => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`;
+
+  // ---------- цены ----------
+  const per = (s) => s.per || 1000;
+  // цена показывается за 100 шт; поштучные услуги (мин. заказ 1) — за 1 шт
+  const unitPrice = (s) => per(s) === 1 ? `${money(s.price)} за 1 шт` : `${fmt1(s.price * 100 / per(s))} ${C.currency} за 100`;
+  const unitParts = (s) => per(s) === 1 ? [money(s.price), "за 1 шт"] : [`${fmt1(s.price * 100 / per(s))} ${C.currency}`, "за 100"];
+  const priceOf = (s, q) => {
+    const raw = Math.round((s.price * q / per(s)) * 100) / 100;
+    const r = C.roundTo || 1;
+    return Math.ceil(raw / r) * r;
+  };
+  const clamp = (s, q) => Math.min(s.max, Math.max(s.min, q));
+  const packsOf = (s) => (s.packages || []).filter((q) => q >= s.min && q <= s.max);
+  const defaultQty = (s) => { const ps = packsOf(s); return ps.includes(1000) ? 1000 : ps.length ? ps[Math.min(2, ps.length - 1)] : s.min; };
+  const linkName = (s) => (s.link || "Ссылка").replace(/ или @логин$/, "");
+
+  // логарифмический ползунок
+  const toSlider = (s, q) => s.max === s.min ? 1000 : Math.round(1000 * Math.log(q / s.min) / Math.log(s.max / s.min));
+  const niceStep = (q) => q < 10 ? 1 : q < 100 ? 5 : q < 1000 ? 10 : q < 10000 ? 100 : 500;
+  const fromSlider = (s, v) => { const raw = s.min * Math.pow(s.max / s.min, v / 1000), st = niceStep(raw); return clamp(s, Math.round(raw / st) * st); };
+
+  // ---------- состояние: свой заказ для каждой соцсети ----------
+  let pi = 0;
+  const orders = {};
+  const P = () => C.platforms[pi];
+  const O = () => orders[P().id] || (orders[P().id] = { items: [{ s: 0, o: 0, q: defaultQty(P().services[0]), link: "" }], active: 0 });
+  const IT = () => O().items[O().active];
+  const svcOf = (it) => P().services[it.s];
+  const okItem = (it) => { const s = svcOf(it); return it.q >= s.min && it.q <= s.max; };
+  const optName = (it) => { const o = (svcOf(it).options || [])[it.o]; return o ? o.replace(/[^\p{L}\p{N}\s-]/gu, "").trim() : ""; };
+  const itemTitle = (it) => optName(it) ? `${svcOf(it).name} (${optName(it).toLowerCase()})` : svcOf(it).name;
+
+  // ---------- шапка ----------
+  document.querySelectorAll("[data-icon]").forEach((el) => el.style.setProperty("--m", ICON(el.dataset.icon)));
+  $("brand").textContent = C.brand;
+  document.title = `${C.brand}: продвижение в социальных сетях`;
+  $("ask").href = waLink("Здравствуйте! У меня вопрос по услугам.");
+  $("copy-y").textContent = `© ${new Date().getFullYear()} ${C.brand}`;
+
+  // ---------- рендер ----------
+  function renderTabs() {
+    $("tabs").innerHTML = C.platforms.map((p, i) => {
+      const n = orders[p.id] ? orders[p.id].items.length : 0;
+      return `<button class="tab" type="button" role="tab" data-i="${i}" aria-selected="${i === pi}" style="--c:${p.color}">
+        <span class="ico" style="--m:${ICON(p.icon)}"></span>${esc(p.name)}${n && i !== pi ? `<span class="n">${n}</span>` : ""}</button>`;
+    }).join("");
+  }
+  function renderServices() {
+    const inOrder = O().items.map((it) => it.s), act = IT() ? IT().s : -1;
+    $("menu-title").textContent = `Услуги ${P().name}: можно отметить несколько`;
+    $("services").innerHTML = P().services.map((s, i) => {
+      const [pr, u] = unitParts(s);
+      return `<li><button class="svc${i === act ? " active" : ""}" type="button" role="checkbox" data-i="${i}" aria-checked="${inOrder.includes(i)}">
+        <span class="box" aria-hidden="true"></span>
+        <span><span class="s-name">${esc(s.name)}</span>${s.note ? `<span class="s-note">${esc(s.note)}</span>` : ""}</span>
+        <span class="s-price"><b>${pr}</b><small>${u}</small></span>
+      </button></li>`;
+    }).join("");
+  }
+  function renderEditor() {
+    const p = P(), it = IT();
+    document.body.dataset.platform = p.id;
+    document.documentElement.style.setProperty("--pc", p.color);
+    document.querySelector('meta[name="theme-color"]').content = p.color;
+    $("d-ico").style.setProperty("--m", ICON(p.icon));
+    $("panel").classList.toggle("is-empty", !it);
+    if (!it) { $("d-name").textContent = p.name; return; }
+    const s = svcOf(it);
+    $("d-name").textContent = `${p.name}, ${s.name.toLowerCase()}`;
+    $("opts").innerHTML = (s.options || []).map((o, i) => `<button class="opt-b" type="button" role="radio" data-i="${i}" aria-checked="${i === it.o}">${esc(o)}</button>`).join("");
+    $("s-min").textContent = fmt(s.min);
+    $("s-max").textContent = fmt(s.max);
+    $("packs").innerHTML = packsOf(s).map((q) => `<button class="pack" type="button" data-q="${q}"><b>${fmt(q)}</b><small>${money(priceOf(s, q))}</small></button>`).join("");
+    $("own-in").placeholder = `от ${fmt(s.min)} до ${fmt(s.max)}`;
+    closeOwn();
+  }
+  // строки заказа: у каждой услуги своё поле ссылки.
+  // Разметку пересобираем только когда меняется состав заказа, чтобы не сбивать ввод ссылки.
+  let linesKey = "";
+  function renderLines() {
+    const o = O();
+    const key = P().id + "|" + o.items.map((it) => it.s + ":" + it.o).join(",");
+    if (key !== linesKey) {
+      linesKey = key;
+      $("lines").innerHTML = o.items.map((it, i) => {
+        const s = svcOf(it);
+        return `<li class="line" data-i="${i}">
+          <div class="line-top">
+            <button class="line-main" type="button" data-i="${i}"><b>${esc(itemTitle(it))}</b><span class="line-q"></span></button>
+            <span class="line-sum"></span>
+            <button class="line-x" type="button" data-x="${i}" aria-label="Убрать ${esc(s.name)}">×</button>
+          </div>
+          <input class="link" data-li="${i}" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+            placeholder="${esc(s.link || "Ссылка")}" aria-label="${esc(s.link || "Ссылка")}: ${esc(itemTitle(it))}" value="${esc(it.link || "")}">
+        </li>`;
+      }).join("");
+    }
+    document.querySelectorAll("#lines .line").forEach((li) => {
+      const i = +li.dataset.i, it = o.items[i], s = svcOf(it), ok = okItem(it);
+      li.classList.toggle("active", i === o.active);
+      li.classList.toggle("bad", !ok);
+      li.querySelector(".line-q").textContent = ok ? `${fmt(it.q)} ${plural(it.q, s.unit)}` : `от ${fmt(s.min)} до ${fmt(s.max)}`;
+      li.querySelector(".line-sum").textContent = ok ? money(priceOf(s, it.q)) : "—";
+    });
+  }
+  // подсказки: сначала услуги на ту же ссылку, что уже в заказе
+  function renderSugg() {
+    const o = O(), svcs = P().services, inOrder = o.items.map((it) => it.s);
+    const links = new Set(o.items.map((it) => svcs[it.s].link));
+    const free = svcs.map((s, i) => i).filter((i) => !inOrder.includes(i));
+    const same = free.filter((i) => links.has(svcs[i].link));
+    const pick = (same.length ? same : free).slice(0, 4);
+    if (!o.items.length || !pick.length) { $("sugg").innerHTML = ""; return; }
+    $("sugg").innerHTML = `<p>${same.length ? "С этим часто заказывают" : "Можно добавить к заказу"}</p>
+      <div class="chips">${pick.map((i) => `<button class="chip" type="button" data-i="${i}">+ ${esc(svcs[i].name)} <small>${unitPrice(svcs[i])}</small></button>`).join("")}</div>`;
+  }
+  // ---------- большое число ----------
+  let anim = 0;
+  const ctx = document.createElement("canvas").getContext("2d");
+  function fitText(text) {
+    const el = $("qty");
+    if (!el.clientWidth) return;
+    ctx.font = `80px ${getComputedStyle(el).fontFamily}`;
+    const w = ctx.measureText(text || "0").width || 1;
+    el.style.setProperty("--qs", Math.max(32, Math.min(80, el.parentElement.clientHeight, Math.floor(80 * (el.clientWidth - 4) / w))) + "px");
+  }
+  function showQty(q, animate) {
+    const el = $("qty");
+    cancelAnimationFrame(anim);
+    const from = parseInt(el.value.replace(/\D/g, ""), 10) || 0;
+    if (!animate || reduce || from === q || !q) { el.value = q ? fmt(q) : "—"; fitText(el.value); return; }
+    const t0 = performance.now(), d = 260;
+    fitText(fmt(Math.max(from, q)));
+    const tick = (t) => {
+      const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3);
+      el.value = fmt(Math.round(from + (q - from) * e));
+      if (k < 1) anim = requestAnimationFrame(tick); else fitText(el.value);
+    };
+    anim = requestAnimationFrame(tick);
+  }
+  const refit = () => IT() && showQty(IT().q, false);
+  if (document.fonts) document.fonts.ready.then(refit);
+  addEventListener("resize", refit);
+
+  // ---------- пересчёт ----------
+  function update({ fromSlider = false } = {}) {
+    const p = P(), o = O(), it = IT();
+    if (it) {
+      const s = svcOf(it), q = it.q;
+      if (!fromSlider) $("slider").value = toSlider(s, clamp(s, q || s.min));
+      $("slider").style.setProperty("--fill", ($("slider").value / 10) + "%");
+      $("unit").textContent = plural(q, s.unit);
+      $("own-unit").textContent = plural(q || 5, s.unit);
+      $("minus").disabled = q <= s.min;
+      $("plus").disabled = q >= s.max;
+      document.querySelectorAll(".pack").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.q === q)));
+    }
+    renderLines(); renderSugg();
+
+    const allOk = o.items.length > 0 && o.items.every(okItem);
+    const total = o.items.reduce((sum, x) => sum + (okItem(x) ? priceOf(svcOf(x), x.q) : 0), 0);
+    const n = o.items.length;
+    $("total").textContent = allOk ? money(total) : "—";
+    $("sum-n").textContent = n ? `${n} ${plural(n, ["услуга", "услуги", "услуг"])}` : "";
+    $("bar-total").textContent = allOk ? money(total) : "—";
+    $("bar-what").textContent = !n ? "Отметьте услугу" : n === 1 ? `${p.name}: ${itemTitle(o.items[0]).toLowerCase()}, ${fmt(o.items[0].q)} ${plural(o.items[0].q, svcOf(o.items[0]).unit)}` : `${p.name}: ${n} ${plural(n, ["услуга", "услуги", "услуг"])} в заказе`;
+
+    const bad = o.items.find((x) => !okItem(x));
+    $("err").textContent = bad ? (() => { const s = svcOf(bad); return bad.q < s.min ? `${s.name}: минимум ${fmt(s.min)} ${plural(s.min, s.unit)}` : `${s.name}: максимум ${fmt(s.max)} ${plural(s.max, s.unit)}`; })() : "";
+
+    [$("wa"), $("bar-wa")].forEach((a) => {
+      a.setAttribute("aria-disabled", String(!allOk));
+      if (allOk) a.href = waLink(orderText()); else a.removeAttribute("href");
+    });
+    renderTabs();
+  }
+
+  function orderText() {
+    const p = P(), o = O();
+    const lines = [`Здравствуйте! Хочу заказать продвижение в ${p.name}:`, ""];
+    o.items.forEach((it, i) => {
+      const s = svcOf(it);
+      lines.push(`${i + 1}. ${itemTitle(it)}: ${fmt(it.q)} ${plural(it.q, s.unit)}, ${money(priceOf(s, it.q))}`);
+      lines.push(`${linkName(s)}: ${(it.link || "").trim() || "пришлю в чате"}`);
+      lines.push("");
+    });
+    lines.push(`Итого: ${money(o.items.reduce((sum, x) => sum + priceOf(svcOf(x), x.q), 0))}`);
+    return lines.join("\n");
+  }
+
+  // ---------- действия ----------
+  function full(animate) { renderServices(); renderEditor(); if (IT()) showQty(IT().q, animate); update(); }
+  function selectPlatform(i) {
+    pi = i; O(); linesKey = "";
+    renderTabs(); full(false);
+    history.replaceState(null, "", "#" + P().id);
+  }
+  function addService(si) {
+    const o = O(), idx = o.items.findIndex((it) => it.s === si);
+    if (idx >= 0) o.active = idx;
+    else { o.items.push({ s: si, o: 0, q: defaultQty(P().services[si]), link: "" }); o.active = o.items.length - 1; }
+    full(true);
+  }
+  function removeItem(i) {
+    const o = O();
+    o.items.splice(i, 1);
+    o.active = Math.max(0, Math.min(o.active > i ? o.active - 1 : o.active, o.items.length - 1));
+    full(false);
+  }
+  function setQty(q, animate) { const it = IT(); if (!it) return; it.q = q; showQty(q, animate); update(); }
+  function revealEditor() {
+    if (innerWidth >= 940) return;
+    const r = $("display").getBoundingClientRect();
+    if (r.top < 0 || r.top > innerHeight * 0.45) $("display").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
+  $("tabs").addEventListener("click", (e) => { const b = e.target.closest(".tab"); if (b) selectPlatform(+b.dataset.i); });
+  $("tabs").addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const n = C.platforms.length, i = (pi + (e.key === "ArrowRight" ? 1 : n - 1)) % n;
+    selectPlatform(i); $("tabs").children[i].focus();
+  });
+  // строка услуги: отметить / снять отметку
+  $("services").addEventListener("click", (e) => {
+    const b = e.target.closest(".svc"); if (!b) return;
+    const si = +b.dataset.i, idx = O().items.findIndex((it) => it.s === si);
+    if (idx >= 0) removeItem(idx);
+    else { addService(si); revealEditor(); }
+  });
+  $("lines").addEventListener("click", (e) => {
+    const x = e.target.closest("[data-x]");
+    if (x) { removeItem(+x.dataset.x); return; }
+    const m = e.target.closest(".line-main");
+    if (m) { O().active = +m.dataset.i; full(true); revealEditor(); }
+  });
+  $("sugg").addEventListener("click", (e) => { const c = e.target.closest(".chip"); if (c) { addService(+c.dataset.i); revealEditor(); } });
+  $("lines").addEventListener("input", (e) => {
+    const i = e.target.dataset.li; if (i === undefined) return;
+    O().items[+i].link = e.target.value; update();
+  });
+  $("opts").addEventListener("click", (e) => {
+    const b = e.target.closest(".opt-b"); if (!b || !IT()) return;
+    IT().o = +b.dataset.i; renderEditor(); showQty(IT().q, false); update();
+  });
+  $("packs").addEventListener("click", (e) => { const b = e.target.closest(".pack"); if (b) { closeOwn(); setQty(+b.dataset.q, true); } });
+  $("slider").addEventListener("input", (e) => { const it = IT(); if (!it) return; it.q = fromSlider(svcOf(it), +e.target.value); showQty(it.q, false); update({ fromSlider: true }); });
+  function stepBy(dir) {
+    const it = IT(); if (!it) return;
+    const s = svcOf(it), base = it.q || s.min, st = niceStep(dir > 0 ? base : Math.max(1, base - 1));
+    setQty(clamp(s, Math.round((base + dir * st) / st) * st), true);
+  }
+  $("minus").addEventListener("click", () => stepBy(-1));
+  $("plus").addEventListener("click", () => stepBy(1));
+
+  // своё количество
+  function openOwn() {
+    if (!IT()) return;
+    $("own").classList.add("open");
+    $("own-in").value = "";
+    $("own-in").focus();
+  }
+  function closeOwn() { $("own").classList.remove("open"); }
+  function commitOwn() {
+    const it = IT(); if (!it) return;
+    const s = svcOf(it);
+    if (!$("own-in").value) { it.q = it.q || defaultQty(s); closeOwn(); showQty(it.q, false); update(); return; }
+    const q = clamp(s, it.q || s.min);
+    if (q !== it.q) toast(q === s.min ? `Минимальный заказ: ${fmt(s.min)} ${plural(s.min, s.unit)}` : `Максимальный заказ: ${fmt(s.max)} ${plural(s.max, s.unit)}`);
+    it.q = q; $("own-in").value = fmt(q); showQty(q, false); update();
+  }
+  $("own-btn").addEventListener("click", openOwn);
+  $("qty").addEventListener("click", openOwn);
+  $("own-in").addEventListener("input", (e) => {
+    const d = e.target.value.replace(/\D/g, "").slice(0, 7);
+    e.target.value = d ? fmt(parseInt(d, 10)) : "";
+    const it = IT(); if (!it) return;
+    it.q = d ? parseInt(d, 10) : 0; showQty(it.q, false); update();
+  });
+  $("own-in").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); commitOwn(); $("own-in").blur(); } });
+  $("own-in").addEventListener("blur", commitOwn);
+  $("own-ok").addEventListener("mousedown", (e) => e.preventDefault());
+  $("own-ok").addEventListener("click", () => { commitOwn(); closeOwn(); });
+
+  $("cols").addEventListener("click", (e) => {
+    const r = e.target.closest(".row"); if (!r) return;
+    if (+r.dataset.p !== pi) selectPlatform(+r.dataset.p);
+    addService(+r.dataset.s);
+    $(innerWidth >= 940 ? "panel" : "display").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  });
+
+  let toastT;
+  function toast(msg) {
+    const t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2400);
+  }
+  $("copy").addEventListener("click", async () => {
+    if ($("wa").getAttribute("aria-disabled") === "true") return;
+    try { await navigator.clipboard.writeText(orderText()); toast("Заказ скопирован. Отправьте его нам в WhatsApp"); }
+    catch { toast("Не получилось скопировать. Выделите текст вручную"); }
+  });
+
+  // весь прайс (цены за 100)
+  $("cols").innerHTML = C.platforms.map((p, pIdx) => `
+    <div class="col">
+      <h3 style="--c:${p.color}"><span class="ico" style="--m:${ICON(p.icon)}"></span>${esc(p.name)}</h3>
+      ${p.services.map((s, si) => { const [pr, u] = unitParts(s); return `
+        <button class="row" type="button" data-p="${pIdx}" data-s="${si}"><span>${esc(s.name)}</span><b>${pr} <small>${u}</small></b></button>`; }).join("")}
+    </div>`).join("");
+
+  // нижняя панель на телефоне: видна, пока кнопка заказа в панели не на экране
+  const bar = $("bar");
+  new IntersectionObserver(([e]) => bar.classList.toggle("show", !e.isIntersecting)).observe($("wa"));
+
+  const h = C.platforms.findIndex((p) => "#" + p.id === location.hash);
+  selectPlatform(h >= 0 ? h : 0);
+}
+
+// config.js грузится всегда свежим, чтобы новые цены были видны сразу после правки
+(function () {
+  const el = document.createElement("script");
+  el.src = "config.js?t=" + Date.now();
+  el.onload = startApp;
+  el.onerror = () => { document.querySelector(".lead").textContent = "Не удалось загрузить прайс. Обновите страницу."; };
+  document.head.appendChild(el);
+})();
+</script>
+</body>
+</html>
