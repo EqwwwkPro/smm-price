@@ -301,9 +301,8 @@
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="config.js"></script>
 <script>
-(function () {
+function startApp() {
   const C = window.PRICE_CONFIG;
   const $ = (id) => document.getElementById(id);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -573,6 +572,14 @@
   // старт: ссылка вида ...#tiktok сразу открывает нужную соцсеть
   const h = C.platforms.findIndex((p) => "#" + p.id === location.hash);
   selectPlatform(h >= 0 ? h : 0);
+}
+// config.js грузится всегда свежим, чтобы новые цены были видны сразу после правки
+(function () {
+  const el = document.createElement("script");
+  el.src = "config.js?t=" + Date.now();
+  el.onload = startApp;
+  el.onerror = () => { document.querySelector(".lead").textContent = "Не удалось загрузить прайс. Обновите страницу."; };
+  document.head.appendChild(el);
 })();
 </script>
 </body>
