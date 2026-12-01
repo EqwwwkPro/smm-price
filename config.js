@@ -24,7 +24,7 @@ const SMALL = [100, 200, 300, 500, 700, 1000];
 const VIEWS = [1000, 2000, 5000, 10000, 15000, 20000];
 
 window.PRICE_CONFIG = {
-  brand: "SMM Boost",
+  brand: "SMM UP",
 
   // Номер WhatsApp: только цифры, с кодом страны, без + и пробелов
   whatsapp: "77776778979",
