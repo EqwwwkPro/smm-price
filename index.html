@@ -329,15 +329,6 @@
   .faq details[open] summary svg { transform: rotate(180deg); }
   .faq .a { margin: 0; padding: 0 20px 18px; color: var(--muted); font-size: 17px; }
 
-  /* финальный блок */
-  #contact { padding-bottom: 40px; }
-  .cta-card { padding: 44px 24px; border-radius: 28px; background: var(--navy); color: #fff; text-align: center; }
-  .cta-card h2 { margin: 0 0 10px; color: #fff; font-size: 30px; font-weight: 700; line-height: 1.12; letter-spacing: -.025em; }
-  .cta-card p { max-width: 30ch; margin: 0 auto 26px; color: rgba(255, 255, 255, .74); font-size: 17px; }
-  .cta-card .num { display: inline-block; margin-top: 14px; padding: 10px; color: rgba(255, 255, 255, .74); font-size: 16px; text-decoration: none; }
-  .cta-card .num:hover { color: #fff; }
-  @media (min-width: 900px) { .cta-card { padding: 72px 40px; } .cta-card h2 { font-size: 44px; } .cta-card p { font-size: 21px; } }
-
   footer { padding: 0 0 calc(104px + env(safe-area-inset-bottom)); color: var(--muted); font-size: 15px; }
   @media (min-width: 900px) { footer { padding-bottom: 40px; } }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding-top: 20px; }
@@ -355,10 +346,12 @@
   .bar.empty .bar-info { display: none; }
   .bar.empty .btn { flex: 1; }
 
-  .toast { position: fixed; top: calc(var(--head) + 14px); left: 50%; z-index: 50; width: max-content; max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 14px;
-    background: var(--navy); color: #fff; font-size: 15px; font-weight: 600; box-shadow: 0 10px 30px rgba(10, 20, 48, .25);
-    transform: translate(-50%, -160%); transition: transform .35s var(--ease); }
-  .toast.show { transform: translate(-50%, 0); }
+  /* уведомление снизу, над кнопкой заказа: не перекрывает шапку */
+  .toast { position: fixed; bottom: calc(86px + env(safe-area-inset-bottom)); left: 50%; z-index: 50; width: max-content; max-width: calc(100vw - 32px);
+    padding: 12px 18px; border-radius: 14px; background: var(--navy); color: #fff; font-size: 15px; font-weight: 600; box-shadow: 0 10px 30px rgba(10, 20, 48, .25);
+    opacity: 0; transform: translate(-50%, 16px); transition: transform .35s var(--ease), opacity .35s var(--ease); pointer-events: none; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (min-width: 900px) { .toast { bottom: 28px; } }
 
   /* плавное появление при прокрутке */
   .js .rv { opacity: 0; transform: translateY(22px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
@@ -456,16 +449,6 @@
     </div>
   </section>
 
-  <section class="sec" id="contact">
-    <div class="wrap">
-      <div class="cta-card rv">
-        <h2>Остались вопросы?</h2>
-        <p>Напишите в WhatsApp, подскажем, что выбрать под вашу задачу.</p>
-        <a class="btn btn-cta" id="c-wa" target="_blank" rel="noopener"><span class="ico" data-icon="whatsapp"></span>Написать в WhatsApp</a><br>
-        <a class="num" id="c-num" target="_blank" rel="noopener"></a>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer><div class="wrap"><span id="f-copy">© SMM UP</span><span>Цены в тенге. Оплата через Kaspi.</span></div></footer>
@@ -986,9 +969,6 @@ function startApp() {
   $("#brand").textContent = C.brand;
   document.title = `${C.brand}: продвижение в социальных сетях`;
   $("#top-wa").href = wa(GENERIC);
-  $("#c-wa").href = wa(QUESTION);
-  $("#c-num").href = wa(QUESTION);
-  $("#c-num").textContent = phone(C.whatsapp);
   $("#f-copy").textContent = `© ${new Date().getFullYear()} ${C.brand}`;
   if (C.gift) {
     const p = $("#hero-gift");
