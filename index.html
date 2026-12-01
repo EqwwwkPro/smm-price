@@ -146,7 +146,9 @@
   .s-price small { color: var(--muted); font-size: 15px; }
   .picked { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 8px 10px 14px; border-radius: var(--r-ctl);
     background: rgba(10, 20, 48, .045); box-shadow: inset 0 0 0 2px var(--navy); text-align: left; }
-  .picked .chg { flex: none; min-height: 44px; padding: 0 8px; color: var(--navy); font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .picked { flex-direction: column; justify-content: center; gap: 0; padding: 10px 14px; }
+  .pk-name { font-size: 17px; font-weight: 700; color: var(--navy); text-align: center; }
+  .picked .chg { flex: none; min-height: 28px; line-height: 28px; padding: 0 8px; color: var(--navy); font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
   /* шаг 3: количество */
   .opts-l { margin: 0 0 8px; color: var(--muted); font-size: 15px; }
@@ -307,7 +309,7 @@
         </div>
 
         <div class="f-step" id="f2">
-          <div class="f-h"><i>2</i>Услуга<span class="f-note">цена за 100 шт</span></div>
+          <div class="f-h"><i>2</i>Услуга<span class="f-note" id="f2-note">цена за 100 шт</span></div>
           <button class="picked" id="picked" type="button" hidden></button>
           <div class="svc-list" id="svc-list" role="radiogroup" aria-label="Услуга"></div>
         </div>
@@ -436,8 +438,8 @@ function startApp() {
   const per = (s) => s.per || 1000;
   const unitParts = (s) => per(s) === 1 ? [money(s.price), "за 1 шт"] : [fmt1((s.price * 100) / per(s)) + NB + C.currency, "за 100"];
   const priceOf = (s, q) => { const raw = Math.round(((s.price * q) / per(s)) * 100) / 100, r = C.roundTo || 1; return Math.ceil(raw / r) * r; };
-  const clamp = (s, q) => Math.min(s.max, Math.max(s.min, q));
-  const packsOf = (s) => (s.packages || []).filter((q) => q >= s.min && q <= s.max);
+  const clamp = (s, q) => Math.max(s.min, q); // максимума нет: можно любое количество
+  const packsOf = (s) => (s.packages || []).filter((q) => q >= s.min);
   const defQty = (s) => { const ps = packsOf(s); return ps.includes(1000) ? 1000 : ps.length ? ps[Math.min(2, ps.length - 1)] : s.min; };
   const niceStep = (q) => q < 10 ? 1 : q < 100 ? 5 : q < 1000 ? 50 : q < 10000 ? 500 : 1000;
   const S = (p, s) => PL[p].services[s];
@@ -453,7 +455,7 @@ function startApp() {
   let items = [];      // добавленные кнопкой «Добавить ещё услугу»: { p, s, o, q, link }
   let listOpen = true; // показан ли весь список услуг (или одна выбранная строка)
   const curSvc = () => (cur ? S(pi, cur.s) : null);
-  const okQ = (s, q) => q >= s.min && q <= s.max;
+  const okQ = (s, q) => q >= s.min;
   const curOk = () => !!cur && okQ(curSvc(), cur.q);
   const allLines = () => items.concat(curOk() ? [{ p: pi, ...cur }] : []);
   const total = () => allLines().reduce((a, l) => a + priceOf(S(l.p, l.s), l.q), 0);
@@ -488,7 +490,8 @@ function startApp() {
     const show = !!cur && !listOpen;
     pk.hidden = !show;
     $("#svc-list").hidden = show;
-    if (show) { pk.innerHTML = svcHTML(curSvc(), cur.s) + `<span class="chg">Изменить</span>`; typo(pk); }
+    $("#f2-note").hidden = show;
+    if (show) { pk.innerHTML = `<span class="pk-name">${esc(titleOf(curSvc(), 0).replace(/ \(.*\)$/, ""))}</span><span class="chg">Изменить</span>`; }
   }
   function pickService(si) {
     const keep = cur ? cur.link : "";
@@ -512,9 +515,9 @@ function startApp() {
     const h = $("#q-hint");
     h.classList.toggle("bad", !ok);
     if (ok) h.innerHTML = `${fmt(cur.q)}${NB}${plural(cur.q, s.unit)} за <b>${money(priceOf(s, cur.q))}</b>`;
-    else h.textContent = !cur.q ? `Напишите от ${fmt(s.min)} до ${fmt(s.max)}` : cur.q < s.min ? `Минимум ${fmt(s.min)}${NB}${plural(s.min, s.unit)}` : `Максимум ${fmt(s.max)}${NB}${plural(s.max, s.unit)}`;
+    else h.textContent = !cur.q ? `Напишите количество, от ${fmt(s.min)}` : cur.q < s.min ? `Минимум ${fmt(s.min)}${NB}${plural(s.min, s.unit)}` : `Максимум ${fmt(s.max)}${NB}${plural(s.max, s.unit)}`;
     $("#q-m").disabled = cur.q <= s.min;
-    $("#q-p").disabled = cur.q >= s.max;
+    $("#q-p").disabled = false;
     $("#chips").innerHTML = packsOf(s).map((q) => `<button type="button" class="chip" data-q="${q}" aria-pressed="${q === cur.q}">${fmt(q)}</button>`).join("");
     const ln = $("#f-link");
     ln.placeholder = s.link || "Ссылка";
