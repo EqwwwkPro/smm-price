@@ -154,10 +154,12 @@
   /* ---------- чек ---------- */
   .check { padding: 20px 22px 22px; }
   .check h3 { margin: 0 0 10px; font-size: 16px; font-weight: 700; }
-  .lines { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
-  .lines li + li { border-top: 1px solid var(--line); }
-  .line { display: grid; grid-template-columns: minmax(0, 1fr) auto 40px; align-items: center; gap: 4px; }
-  .line-main { display: block; padding: 11px 6px 11px 14px; text-align: left; min-width: 0; }
+  .check-note { margin: -6px 0 12px; font-size: 13.5px; color: var(--muted); }
+  .lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .line { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; transition: box-shadow .2s var(--ease), background .2s var(--ease); }
+  .line-top { display: grid; grid-template-columns: minmax(0, 1fr) auto 40px; align-items: center; gap: 4px; }
+  .line-main { display: block; padding: 11px 6px 8px 14px; text-align: left; min-width: 0; }
+  .line .link { display: block; width: calc(100% - 24px); height: 46px; margin: 0 12px 12px; font-size: 15px; }
   .line-main b { display: block; font-weight: 600; font-size: 15px; line-height: 1.3; }
   .line-main span { display: block; font-size: 13.5px; color: var(--muted); }
   .line-sum { font-weight: 700; font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -173,12 +175,9 @@
   .chip { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 99px; border: 1.5px dashed color-mix(in srgb, var(--pc) 55%, #fff);
     color: var(--pc); font-weight: 600; font-size: 14px; transition: background .15s; }
   .chip:hover { background: color-mix(in srgb, var(--pc) 8%, #fff); }
-  .chip small { color: var(--muted); font-weight: 500; }
+  .chip { text-align: left; }
+  .chip small { color: var(--muted); font-weight: 500; white-space: nowrap; }
 
-  .links { margin-top: 18px; display: grid; gap: 12px; }
-  .field-l { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-weight: 600; font-size: 14.5px; margin-bottom: 6px; }
-  .field-l span { font-weight: 400; font-size: 13px; color: var(--muted); text-align: right; }
-  .field-l small { display: block; font-weight: 400; font-size: 12.5px; color: var(--muted); }
   .link { width: 100%; height: 50px; padding: 0 16px; border-radius: 14px; border: 1.5px solid var(--line); background: #F7F8FA; font-size: 15.5px; outline: none; transition: border-color .15s, background .15s; }
   .link::placeholder { color: #9A9EAB; }
   .link:focus { border-color: var(--pc); background: #fff; }
@@ -298,9 +297,9 @@
 
     <div class="check">
       <h3>Ваш заказ</h3>
+      <p class="check-note">У каждой услуги своя ссылка. Можно прислать её позже в чате.</p>
       <ul class="lines" id="lines"></ul>
       <div class="sugg" id="sugg"></div>
-      <div class="links" id="links"></div>
       <div class="sum"><span>К оплате<small id="sum-n"></small></span><strong id="total"></strong></div>
       <a class="cta" id="wa" target="_blank" rel="noopener"><span class="ico" data-icon="whatsapp"></span>Заказать в WhatsApp</a>
       <p class="err" id="err" role="status"></p>
@@ -373,7 +372,7 @@ function startApp() {
   let pi = 0;
   const orders = {};
   const P = () => C.platforms[pi];
-  const O = () => orders[P().id] || (orders[P().id] = { items: [{ s: 0, o: 0, q: defaultQty(P().services[0]) }], active: 0, links: {} });
+  const O = () => orders[P().id] || (orders[P().id] = { items: [{ s: 0, o: 0, q: defaultQty(P().services[0]), link: "" }], active: 0 });
   const IT = () => O().items[O().active];
   const svcOf = (it) => P().services[it.s];
   const okItem = (it) => { const s = svcOf(it); return it.q >= s.min && it.q <= s.max; };
@@ -424,16 +423,34 @@ function startApp() {
     $("own-in").placeholder = `от ${fmt(s.min)} до ${fmt(s.max)}`;
     closeOwn();
   }
+  // строки заказа: у каждой услуги своё поле ссылки.
+  // Разметку пересобираем только когда меняется состав заказа, чтобы не сбивать ввод ссылки.
+  let linesKey = "";
   function renderLines() {
     const o = O();
-    $("lines").innerHTML = o.items.map((it, i) => {
-      const s = svcOf(it), ok = okItem(it);
-      return `<li class="line${i === o.active ? " active" : ""}${ok ? "" : " bad"}">
-        <button class="line-main" type="button" data-i="${i}"><b>${esc(itemTitle(it))}</b><span>${ok ? `${fmt(it.q)} ${plural(it.q, s.unit)}` : `от ${fmt(s.min)} до ${fmt(s.max)}`}</span></button>
-        <span class="line-sum">${ok ? money(priceOf(s, it.q)) : "—"}</span>
-        <button class="line-x" type="button" data-x="${i}" aria-label="Убрать ${esc(s.name)}">×</button>
-      </li>`;
-    }).join("");
+    const key = P().id + "|" + o.items.map((it) => it.s + ":" + it.o).join(",");
+    if (key !== linesKey) {
+      linesKey = key;
+      $("lines").innerHTML = o.items.map((it, i) => {
+        const s = svcOf(it);
+        return `<li class="line" data-i="${i}">
+          <div class="line-top">
+            <button class="line-main" type="button" data-i="${i}"><b>${esc(itemTitle(it))}</b><span class="line-q"></span></button>
+            <span class="line-sum"></span>
+            <button class="line-x" type="button" data-x="${i}" aria-label="Убрать ${esc(s.name)}">×</button>
+          </div>
+          <input class="link" data-li="${i}" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+            placeholder="${esc(s.link || "Ссылка")}" aria-label="${esc(s.link || "Ссылка")}: ${esc(itemTitle(it))}" value="${esc(it.link || "")}">
+        </li>`;
+      }).join("");
+    }
+    document.querySelectorAll("#lines .line").forEach((li) => {
+      const i = +li.dataset.i, it = o.items[i], s = svcOf(it), ok = okItem(it);
+      li.classList.toggle("active", i === o.active);
+      li.classList.toggle("bad", !ok);
+      li.querySelector(".line-q").textContent = ok ? `${fmt(it.q)} ${plural(it.q, s.unit)}` : `от ${fmt(s.min)} до ${fmt(s.max)}`;
+      li.querySelector(".line-sum").textContent = ok ? money(priceOf(s, it.q)) : "—";
+    });
   }
   // подсказки: сначала услуги на ту же ссылку, что уже в заказе
   function renderSugg() {
@@ -443,28 +460,9 @@ function startApp() {
     const same = free.filter((i) => links.has(svcs[i].link));
     const pick = (same.length ? same : free).slice(0, 4);
     if (!o.items.length || !pick.length) { $("sugg").innerHTML = ""; return; }
-    $("sugg").innerHTML = `<p>${same.length ? "На эту же ссылку можно добавить" : "Можно добавить к заказу"}</p>
+    $("sugg").innerHTML = `<p>${same.length ? "С этим часто заказывают" : "Можно добавить к заказу"}</p>
       <div class="chips">${pick.map((i) => `<button class="chip" type="button" data-i="${i}">+ ${esc(svcs[i].name)} <small>${unitPrice(svcs[i])}</small></button>`).join("")}</div>`;
   }
-  // поля ссылок: одно на каждый вид ссылки (профиль, публикация…)
-  let linksKey = "";
-  function renderLinks() {
-    const o = O(), svcs = P().services;
-    const groups = [];
-    o.items.forEach((it) => {
-      const s = svcs[it.s], g = groups.find((x) => x.link === s.link);
-      if (g) g.names.push(s.name); else groups.push({ link: s.link, names: [s.name] });
-    });
-    const key = P().id + "|" + groups.map((g) => g.link + ":" + g.names.join(",")).join("|");
-    if (key === linksKey) return;
-    linksKey = key;
-    $("links").innerHTML = groups.map((g, i) => `
-      <div>
-        <label class="field-l" for="ln${i}"><span style="text-align:left;color:inherit;font-size:14.5px;font-weight:600">${esc(linkName({ link: g.link }))}${groups.length > 1 || g.names.length > 1 ? `<small>для: ${esc(g.names.join(", ").toLowerCase())}</small>` : ""}</span>${i === 0 ? "<span>можно прислать позже</span>" : ""}</label>
-        <input class="link" id="ln${i}" data-k="${esc(g.link)}" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(g.link)}" value="${esc(o.links[g.link] || "")}">
-      </div>`).join("");
-  }
-
   // ---------- большое число ----------
   let anim = 0;
   const ctx = document.createElement("canvas").getContext("2d");
@@ -506,7 +504,7 @@ function startApp() {
       $("plus").disabled = q >= s.max;
       document.querySelectorAll(".pack").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.q === q)));
     }
-    renderLines(); renderSugg(); renderLinks();
+    renderLines(); renderSugg();
 
     const allOk = o.items.length > 0 && o.items.every(okItem);
     const total = o.items.reduce((sum, x) => sum + (okItem(x) ? priceOf(svcOf(x), x.q) : 0), 0);
@@ -532,25 +530,24 @@ function startApp() {
     o.items.forEach((it, i) => {
       const s = svcOf(it);
       lines.push(`${i + 1}. ${itemTitle(it)}: ${fmt(it.q)} ${plural(it.q, s.unit)}, ${money(priceOf(s, it.q))}`);
+      lines.push(`${linkName(s)}: ${(it.link || "").trim() || "пришлю в чате"}`);
+      lines.push("");
     });
-    const used = [...new Set(o.items.map((it) => svcOf(it).link))];
-    const filled = used.filter((k) => (o.links[k] || "").trim());
-    if (filled.length) { lines.push(""); filled.forEach((k) => lines.push(`${linkName({ link: k })}: ${o.links[k].trim()}`)); }
-    lines.push("", `Итого: ${money(o.items.reduce((sum, x) => sum + priceOf(svcOf(x), x.q), 0))}`);
+    lines.push(`Итого: ${money(o.items.reduce((sum, x) => sum + priceOf(svcOf(x), x.q), 0))}`);
     return lines.join("\n");
   }
 
   // ---------- действия ----------
   function full(animate) { renderServices(); renderEditor(); if (IT()) showQty(IT().q, animate); update(); }
   function selectPlatform(i) {
-    pi = i; O(); linksKey = "";
+    pi = i; O(); linesKey = "";
     renderTabs(); full(false);
     history.replaceState(null, "", "#" + P().id);
   }
   function addService(si) {
     const o = O(), idx = o.items.findIndex((it) => it.s === si);
     if (idx >= 0) o.active = idx;
-    else { o.items.push({ s: si, o: 0, q: defaultQty(P().services[si]) }); o.active = o.items.length - 1; }
+    else { o.items.push({ s: si, o: 0, q: defaultQty(P().services[si]), link: "" }); o.active = o.items.length - 1; }
     full(true);
   }
   function removeItem(i) {
@@ -586,7 +583,10 @@ function startApp() {
     if (m) { O().active = +m.dataset.i; full(true); revealEditor(); }
   });
   $("sugg").addEventListener("click", (e) => { const c = e.target.closest(".chip"); if (c) { addService(+c.dataset.i); revealEditor(); } });
-  $("links").addEventListener("input", (e) => { if (e.target.dataset.k) { O().links[e.target.dataset.k] = e.target.value; update(); } });
+  $("lines").addEventListener("input", (e) => {
+    const i = e.target.dataset.li; if (i === undefined) return;
+    O().items[+i].link = e.target.value; update();
+  });
   $("opts").addEventListener("click", (e) => {
     const b = e.target.closest(".opt-b"); if (!b || !IT()) return;
     IT().o = +b.dataset.i; renderEditor(); showQty(IT().q, false); update();
