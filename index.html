@@ -172,13 +172,13 @@
   /* отдельные услуги */
   .shop { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .shop > * { min-width: 0; }
-  @media (min-width: 900px) { .shop { grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; align-items: start; } }
+  @media (min-width: 900px) { .shop { grid-template-columns: minmax(0, 1fr) 420px; gap: 28px; align-items: start; } }
   .list { overflow: hidden; border-radius: var(--r-card); background: var(--white); box-shadow: var(--shadow); }
   .svc { transition: background-color .2s; }
   .svc + .svc { box-shadow: 0 -1px 0 var(--hair); }
   .svc.on { background: rgba(10, 20, 48, .035); }
-  .svc-h { display: grid; grid-template-columns: minmax(0, 1fr) auto 32px; align-items: center; gap: 12px; width: 100%; min-height: 64px;
-    padding: 12px 14px 12px 18px; text-align: left; }
+  .svc-h { display: grid; grid-template-columns: minmax(0, 1fr) auto 32px; align-items: center; gap: 12px; width: 100%; min-height: 68px;
+    padding: 14px 14px 14px 18px; text-align: left; }
   .s-add { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--fill); color: var(--navy);
     transition: background-color .2s, box-shadow .2s, transform .3s var(--ease); }
   .s-add svg { width: 16px; height: 16px; }
@@ -197,17 +197,17 @@
   .svc-b { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s var(--ease); }
   .svc.open .svc-b { grid-template-rows: 1fr; }
   .svc-b > div { min-height: 0; overflow: hidden; }
-  .svc-in { padding: 2px 18px 16px; }
-  .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .svc-in { margin: 0 12px 14px; padding: 18px 16px 16px; border-radius: 16px; background: var(--alt); }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
   .opt { min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--white); box-shadow: inset 0 0 0 1.5px var(--hair); font-size: 15px; font-weight: 600; }
-  .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .chip { min-height: 54px; padding: 6px 4px; border-radius: var(--r-ctl); background: var(--white); box-shadow: inset 0 0 0 1.5px var(--hair); text-align: center;
     transition: box-shadow .15s, background-color .15s; }
   .chip b { display: block; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
   .chip small { display: block; color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
   .opt[aria-pressed="true"], .chip[aria-pressed="true"] { background: rgba(10, 20, 48, .06); box-shadow: inset 0 0 0 2px var(--navy); color: var(--navy); }
   .chip[aria-pressed="true"] small { color: var(--navy); }
-  .q-label { display: block; margin: 2px 0 8px; color: var(--navy); font-size: 16px; font-weight: 700; }
+  .q-label { display: block; margin: 0 0 10px; color: var(--navy); font-size: 16px; font-weight: 700; }
   .qty-box { display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; gap: 8px; }
   .qty-box button { min-height: 56px; border-radius: var(--r-ctl); background: var(--fill); color: var(--navy); font-size: 24px; line-height: 1; }
   .qty-box button:disabled { opacity: .35; cursor: default; }
@@ -215,75 +215,96 @@
     color: var(--navy); font-size: 22px; font-weight: 700; text-align: center; outline: none; font-variant-numeric: tabular-nums; transition: box-shadow .15s; }
   .qty-in::placeholder { color: #8E8E93; font-size: 17px; font-weight: 500; }
   .qty-in:focus { box-shadow: inset 0 0 0 2px var(--navy), 0 0 0 4px rgba(10, 20, 48, .12); }
-  .q-hint { min-height: 22px; margin-top: 8px; color: var(--muted); font-size: 15px; text-align: center; }
+  .q-hint { min-height: 22px; margin-top: 10px; color: var(--muted); font-size: 15px; text-align: center; }
   .q-hint b { color: var(--navy); }
   .q-hint.bad { color: #B3261E; font-weight: 600; }
-  .q-or { margin: 16px 0 8px; color: var(--muted); font-size: 15px; }
-  .s-act { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+  .q-or { margin: 22px 0 10px; color: var(--muted); font-size: 15px; }
+  .s-act { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
+  .svc-in .qty-box button { background: var(--white); box-shadow: inset 0 0 0 1.5px var(--hair); }
   .s-act .btn { min-height: 44px; padding: 0 22px; font-size: 15px; }
   .rm { min-height: 44px; padding: 0 2px; color: var(--muted); font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .rm:hover { color: var(--navy); }
 
   /* заказ */
-  .order { padding: 22px 20px; border-radius: var(--r-card); background: var(--white); box-shadow: var(--shadow); }
-  @media (min-width: 900px) { .order { position: sticky; top: calc(var(--head) + 80px); max-height: calc(100vh - var(--head) - 100px); overflow: auto; padding: 24px; } }
+  .order { padding: 24px 20px; border-radius: var(--r-card); background: var(--white); box-shadow: var(--shadow); }
+  @media (min-width: 900px) { .order { position: sticky; top: calc(var(--head) + 80px); max-height: calc(100vh - var(--head) - 100px); overflow: auto; padding: 28px; } }
+  .o-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
   .order h3 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
-  .o-empty { margin: 8px 0 0; color: var(--muted); font-size: 16px; }
+  .o-count { color: var(--muted); font-size: 15px; text-align: right; }
+  .o-empty { margin: 10px 0 0; color: var(--muted); font-size: 16px; }
   .order:not(.empty) .o-empty, .order.empty .o-body { display: none; }
   @media (max-width: 899px) { .order.empty { display: none; } }
-  .o-group { margin-top: 14px; }
-  .o-gh { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+
+  /* шаги: 1 услуги, 2 ссылки, 3 итог */
+  .o-sec { padding-top: 26px; }
+  .o-sec + .o-sec { margin-top: 26px; box-shadow: 0 -1px 0 var(--hair); }
+  .o-st { display: flex; align-items: center; gap: 10px; color: var(--navy); font-size: 17px; font-weight: 700; }
+  .o-st i { display: grid; flex: none; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--tint);
+    font-size: 15px; font-style: normal; font-weight: 700; }
+  .o-sub { margin: 6px 0 0 38px; color: var(--muted); font-size: 15px; }
+
+  /* шаг 1: услуги и количество */
+  .o-group { margin-top: 6px; }
+  .o-group + .o-group { margin-top: 0; box-shadow: 0 -1px 0 var(--hair); }
+  .o-gh { display: flex; align-items: center; gap: 10px; min-height: 44px; padding-top: 10px; }
   .o-gh .ico { width: 18px; height: 18px; color: var(--c); }
   .o-gh b { flex: 1; min-width: 0; color: var(--navy); font-size: 16px; font-weight: 700; line-height: 1.3; }
-  .o-line { padding: 12px 0 14px; box-shadow: 0 -1px 0 var(--hair); }
-  .o-lh { display: flex; align-items: center; gap: 8px; }
-  .o-lh > .o-name { flex: 1; min-width: 0; }
-  .o-name { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; }
-  .o-qty { color: var(--muted); font-size: 15px; }
+  .o-line { padding: 16px 0; }
+  .o-line + .o-line { box-shadow: 0 -1px 0 var(--hair); }
+  .o-lh { display: flex; align-items: center; gap: 10px; }
   .o-lh > .ico { width: 18px; height: 18px; color: var(--c); }
+  .o-name { flex: 1; min-width: 0; font-size: 16px; font-weight: 600; line-height: 1.3; }
   .o-sum { color: var(--navy); font-size: 16px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .o-qrow { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
-  .o-qrow button { flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--fill); color: var(--navy); font-size: 22px; line-height: 1; }
-  .o-qrow button:disabled { opacity: .35; cursor: default; }
-  .o-qin { flex: 1; width: 100%; min-width: 0; height: 44px; border: 0; border-radius: 12px; background: var(--white); box-shadow: inset 0 0 0 1.5px var(--navy);
-    color: var(--navy); font-size: 17px; font-weight: 700; text-align: center; outline: none; font-variant-numeric: tabular-nums; }
-  .o-qin:focus { box-shadow: inset 0 0 0 2px var(--navy), 0 0 0 4px rgba(10, 20, 48, .12); }
-  .o-unit { min-width: 0; margin-left: 4px; overflow: hidden; color: var(--muted); font-size: 15px; white-space: nowrap; text-overflow: ellipsis; }
-  .o-err { margin-top: 6px; color: #B3261E; font-size: 15px; font-weight: 600; }
-  .x { display: grid; place-items: center; width: 44px; height: 44px; margin: -6px -10px -6px 0; border-radius: 12px; color: #8E8E93; }
+  .x { display: grid; flex: none; place-items: center; width: 44px; height: 44px; margin: -8px -12px -8px -4px; border-radius: 12px; color: #8E8E93; }
   .x:hover { background: var(--tint); color: var(--navy); }
   .x svg { width: 18px; height: 18px; }
-  .o-link { display: block; width: 100%; min-height: 48px; margin-top: 10px; padding: 0 14px; border: 0; border-radius: var(--r-ctl); background: var(--alt);
-    color: var(--ink); font-size: 16px; outline: none; box-shadow: inset 0 0 0 1.5px transparent; transition: box-shadow .15s, background-color .15s; }
-  .o-link::placeholder { color: #8E8E93; }
-  .o-link:focus { background: var(--white); box-shadow: inset 0 0 0 2px var(--navy); }
-  .gift { margin-top: 16px; padding: 14px; border-radius: 16px; background: var(--tint); }
-  .gift-t { display: flex; align-items: flex-start; gap: 10px; color: var(--navy); font-size: 15px; font-weight: 600; line-height: 1.35; }
+  .o-qrow { display: grid; grid-template-columns: 44px 104px 44px; gap: 6px; margin-top: 12px; }
+  .o-qrow button { width: 44px; height: 44px; border-radius: 12px; background: var(--fill); color: var(--navy); font-size: 22px; line-height: 1; }
+  .o-qrow button:disabled { opacity: .35; cursor: default; }
+  .o-qin { width: 100%; min-width: 0; height: 44px; border: 0; border-radius: 12px; background: var(--white); box-shadow: inset 0 0 0 1.5px var(--hair);
+    color: var(--navy); font-size: 17px; font-weight: 700; text-align: center; outline: none; font-variant-numeric: tabular-nums; transition: box-shadow .15s; }
+  .o-qin:focus { box-shadow: inset 0 0 0 2px var(--navy); }
+  .o-err { margin-top: 8px; color: #B3261E; font-size: 15px; font-weight: 600; }
+
+  .gift { margin-top: 10px; padding: 14px 16px; border-radius: 16px; background: var(--tint); }
+  .gift-t { display: flex; align-items: flex-start; gap: 10px; color: var(--navy); font-size: 15px; font-weight: 600; line-height: 1.4; }
   .gift-t svg { width: 20px; height: 20px; margin-top: -1px; }
-  .gift-bar { height: 6px; margin-top: 10px; overflow: hidden; border-radius: 99px; background: rgba(10, 20, 48, .1); }
+  .gift-bar { height: 6px; margin-top: 12px; overflow: hidden; border-radius: 99px; background: rgba(10, 20, 48, .1); }
   .gift-bar i { display: block; height: 100%; border-radius: inherit; background: var(--navy); transition: width .4s var(--ease); }
-  .gift .o-link { background: var(--white); }
-  .up { margin-top: 18px; }
+
+  .up { margin-top: 12px; padding: 16px; border-radius: 16px; background: var(--alt); }
   .up:empty { display: none; }
-  .up p { margin: 0 0 8px; color: var(--muted); font-size: 15px; }
-  .up-row { padding: 12px 0 4px; box-shadow: 0 -1px 0 var(--hair); }
+  .up p { margin: 0; color: var(--navy); font-size: 15px; font-weight: 700; }
+  .up-row { margin-top: 16px; }
   .up-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
   .up-top b { color: var(--ink); font-size: 16px; font-weight: 600; line-height: 1.3; }
   .up-top small { color: var(--muted); font-size: 15px; white-space: nowrap; }
   .up-add { display: flex; gap: 8px; margin-top: 8px; }
-  .up-in { flex: 1; min-width: 0; height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: var(--alt); color: var(--navy);
-    font-size: 17px; font-weight: 700; text-align: center; outline: none; font-variant-numeric: tabular-nums; }
+  .up-in { flex: 1; min-width: 0; height: 44px; padding: 0 10px; border: 0; border-radius: 12px; background: var(--white); box-shadow: inset 0 0 0 1.5px var(--hair);
+    color: var(--navy); font-size: 17px; font-weight: 700; text-align: center; outline: none; font-variant-numeric: tabular-nums; }
   .up-in::placeholder { color: #8E8E93; font-weight: 500; }
-  .up-in:focus { background: var(--white); box-shadow: inset 0 0 0 2px var(--navy); }
-  .order .up-add .btn { flex: none; width: auto; min-height: 44px; padding: 0 18px; font-size: 15px; }
-  .up-hint { margin-top: 6px; color: var(--muted); font-size: 15px; }
-  .up-hint.bad { color: #B3261E; font-weight: 600; }
+  .up-in:focus { box-shadow: inset 0 0 0 2px var(--navy); }
+  .order .up-add .btn { flex: none; width: auto; min-height: 44px; padding: 0 16px; font-size: 15px; }
+  .up-hint { margin-top: 6px; color: #B3261E; font-size: 15px; font-weight: 600; }
   .btn:disabled { opacity: .4; pointer-events: none; }
-  .total { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 18px 0 14px; padding-top: 16px; box-shadow: 0 -1px 0 var(--hair); }
-  .total span { font-weight: 600; }
-  .total b { color: var(--navy); font-size: 30px; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+
+  /* шаг 2: ссылки */
+  .o-lnk { margin-top: 18px; }
+  .o-lnk label { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.3; }
+  .o-lnk label .ico { width: 16px; height: 16px; color: var(--c); }
+  .o-lnk label svg { width: 16px; height: 16px; color: var(--navy); }
+  .o-lnk label .q { color: var(--muted); font-weight: 500; }
+  .o-link { display: block; width: 100%; min-height: 48px; padding: 0 14px; border: 0; border-radius: var(--r-ctl); background: var(--alt);
+    color: var(--ink); font-size: 16px; outline: none; box-shadow: inset 0 0 0 1.5px transparent; transition: box-shadow .15s, background-color .15s; }
+  .o-link::placeholder { color: #8E8E93; }
+  .o-link:focus { background: var(--white); box-shadow: inset 0 0 0 2px var(--navy); }
+
+  /* шаг 3: итог и отправка */
+  .total { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 16px 0 18px; }
+  .total span { color: var(--muted); font-weight: 600; }
+  .total b { color: var(--navy); font-size: 32px; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
   .order .btn { width: 100%; }
-  .o-note { margin: 12px 0 0; color: var(--muted); font-size: 15px; text-align: center; }
+  .o-note { margin: 14px 0 0; color: var(--muted); font-size: 15px; text-align: center; }
 
   /* как проходит заказ */
   .steps { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
@@ -377,15 +398,26 @@
       <div class="shop" id="services">
         <div class="list" id="list"></div>
         <aside class="order empty" id="order" aria-label="Ваш заказ">
-          <h3>Ваш заказ</h3>
+          <div class="o-head"><h3>Ваш заказ</h3><span class="o-count" id="o-count"></span></div>
           <p class="o-empty">Нажмите на услугу и напишите, сколько нужно. Здесь появится заказ с итоговой суммой.</p>
           <div class="o-body">
-            <div id="o-lines"></div>
-            <div id="o-gift"></div>
-            <div class="up" id="o-up"></div>
-            <div class="total"><span>Итого</span><b id="o-total"></b></div>
-            <a class="btn btn-cta" id="o-wa" target="_blank" rel="noopener"><span class="ico" data-icon="whatsapp"></span>Заказать в WhatsApp</a>
-            <p class="o-note">Пароль не нужен. Профиль должен быть открытым.</p>
+            <div class="o-sec">
+              <div class="o-st"><i>1</i>Услуги и количество</div>
+              <div id="o-lines"></div>
+              <div id="o-gift"></div>
+              <div class="up" id="o-up"></div>
+            </div>
+            <div class="o-sec">
+              <div class="o-st"><i>2</i>Ссылки</div>
+              <p class="o-sub">Для каждой услуги своя. Можно прислать позже в чате.</p>
+              <div id="o-links"></div>
+            </div>
+            <div class="o-sec">
+              <div class="o-st"><i>3</i>Итог и отправка</div>
+              <div class="total"><span>Итого</span><b id="o-total"></b></div>
+              <a class="btn btn-cta" id="o-wa" target="_blank" rel="noopener"><span class="ico" data-icon="whatsapp"></span>Заказать в WhatsApp</a>
+              <p class="o-note">Пароль не нужен. Профиль должен быть открытым.</p>
+            </div>
           </div>
         </aside>
       </div>
@@ -710,31 +742,36 @@ function startApp() {
         <button type="button" class="o-p" data-step="1" aria-label="Больше">+</button>
       </div>
       <div class="o-err" hidden></div>
-      <input class="o-link" data-link="${l.id}" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
-        placeholder="${esc(s.link || "Ссылка")}" aria-label="${esc(linkLabel(s))}: ${esc(t)}" value="${esc(l.link)}">
+    </div>`;
+  }
+  function linkHTML(l) {
+    const s = svcOf(l), t = titleOf(s, l.o), p = PL[l.p];
+    return `<div class="o-lnk">
+      <label for="ln-${l.id}" style="--c:${p.color}"><span class="ico" style="--m:${ICON(p.icon)}"></span><span>${esc(t)}<span class="q" data-lq="${l.id}"></span></span></label>
+      <input class="o-link" id="ln-${l.id}" data-link="${l.id}" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+        placeholder="${esc(s.link || "Ссылка")}" value="${esc(l.link)}">
     </div>`;
   }
   let orderKey = "";
   function renderOrder() {
-    const gs = groups(), g = giftOn();
+    const gs = groups(), g = giftOn(), t = total();
     $("#order").classList.toggle("empty", !lines.length);
+    $("#o-count").textContent = orderLabel();
     const key = gs.map((x) => x.k + ":" + x.lines.map((l) => l.id + "." + l.o).join(",")).join("|") + "|" + g;
     if (key !== orderKey) {
       orderKey = key;
       $("#o-lines").innerHTML = gs.map((gr) => {
-        const p = PL[gr.p], icon = `<span class="ico" style="--m:${ICON(p.icon)};--c:${p.color}"></span>`;
-        if (gr.pkg) {
-          const k = +gr.pkg.split(":")[1], b = p.bundles[k];
-          return `<div class="o-group"><div class="o-gh">${icon}<b data-gt="${gr.pkg}"></b><span class="o-sum" data-gsum="${gr.pkg}"></span><button type="button" class="x" data-rmb="${gr.pkg}" aria-label="Убрать пакет ${esc(b.name)}">${SVG.x}</button></div>${gr.lines.map((l) => lineHTML(l, false)).join("")}</div>`;
-        }
-        return `<div class="o-group">${gr.lines.map((l) => lineHTML(l, true)).join("")}</div>`;
+        if (!gr.pkg) return `<div class="o-group">${gr.lines.map((l) => lineHTML(l, true)).join("")}</div>`;
+        const p = PL[gr.p], b = p.bundles[+gr.pkg.split(":")[1]];
+        return `<div class="o-group"><div class="o-gh"><span class="ico" style="--m:${ICON(p.icon)};--c:${p.color}"></span><b data-gt="${gr.pkg}"></b><span class="o-sum" data-gsum="${gr.pkg}"></span><button type="button" class="x" data-rmb="${gr.pkg}" aria-label="Убрать пакет ${esc(b.name)}">${SVG.x}</button></div>${gr.lines.map((l) => lineHTML(l, false)).join("")}</div>`;
       }).join("");
-      $("#o-gift").innerHTML = g ? `<div class="gift"><div class="gift-t">${SVG.gift}<span>Подарок: ${esc(C.gift.text)}</span></div>
-        <input class="o-link" data-link="gift" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
-          placeholder="${esc(C.gift.link)} в ${esc(giftP >= 0 ? PL[giftP].name : "")}" aria-label="Ссылка для подарка" value="${esc(gift.link)}"></div>` : "";
-      typo($("#o-lines")); typo($("#o-gift"));
+      $("#o-links").innerHTML = gs.flatMap((gr) => gr.lines).map(linkHTML).join("") + (g ? `<div class="o-lnk">
+        <label for="ln-gift">${SVG.gift}<span>Подарок: ${esc(C.gift.text)}</span></label>
+        <input class="o-link" id="ln-gift" data-link="gift" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+          placeholder="${esc(C.gift.link)} в ${esc(giftP >= 0 ? PL[giftP].name : "")}" value="${esc(gift.link)}"></div>` : "");
+      typo($("#o-lines")); typo($("#o-links"));
     }
-    // то, что меняется без пересборки (чтобы не сбивать ввод ссылок)
+    // то, что меняется без пересборки (чтобы не сбивать ввод)
     lines.forEach((l) => {
       const el = $(`[data-line="${l.id}"]`); if (!el) return;
       const s = svcOf(l), ok = lineOk(l);
@@ -746,18 +783,20 @@ function startApp() {
       err.hidden = ok;
       if (!ok) err.textContent = !l.q ? `Напишите от ${fmt(s.min)} до ${fmt(s.max)}` : l.q < s.min ? `Минимум ${fmt(s.min)}${NB}${plural(s.min, s.unit)}` : `Максимум ${fmt(s.max)}${NB}${plural(s.max, s.unit)}`;
       const sum = el.querySelector(".o-sum"); if (sum) sum.textContent = ok ? money(priceOf(s, l.q)) : "—";
+      const lq = $(`[data-lq="${l.id}"]`); if (lq) lq.textContent = l.q ? `: ${fmt(l.q)}` : "";
     });
     gs.filter((x) => x.pkg).forEach((x) => {
       const p = PL[x.p], b = p.bundles[+x.pkg.split(":")[1]];
-      const t = $(`[data-gt="${x.pkg}"]`); if (t) t.textContent = `Пакет «${b.name}», ${p.name}${changed(x) ? ", изменён" : ""}`;
+      const tt = $(`[data-gt="${x.pkg}"]`); if (tt) tt.textContent = `Пакет «${b.name}», ${p.name}${changed(x) ? ", изменён" : ""}`;
       const sm = $(`[data-gsum="${x.pkg}"]`); if (sm) sm.textContent = money(groupSum(x));
     });
-    if (C.gift && !g) {
-      const t = total(), left = Math.max(0, C.gift.from - t);
-      $("#o-gift").innerHTML = lines.length ? `<div class="gift"><div class="gift-t">${SVG.gift}<span>${glue(`Добавьте ещё ${money(left)}, и мы подарим ${esc(C.gift.text)}`)}</span></div>
-        <div class="gift-bar"><i style="width:${Math.min(100, (t / C.gift.from) * 100).toFixed(1)}%"></i></div></div>` : "";
-    }
-    $("#o-total").textContent = money(total());
+    if (C.gift && lines.length) {
+      const left = Math.max(0, C.gift.from - t);
+      $("#o-gift").innerHTML = g
+        ? `<div class="gift"><div class="gift-t">${SVG.gift}<span>${glue(`Ваш подарок: ${esc(C.gift.text)}. Ссылку для него укажите в шаге 2.`)}</span></div></div>`
+        : `<div class="gift"><div class="gift-t">${SVG.gift}<span>${glue(`Добавьте ещё ${money(left)}, и мы подарим ${esc(C.gift.text)}`)}</span></div><div class="gift-bar"><i style="width:${Math.min(100, (t / C.gift.from) * 100).toFixed(1)}%"></i></div></div>`;
+    } else $("#o-gift").innerHTML = "";
+    $("#o-total").textContent = money(t);
     renderUpsell();
   }
   let upKey = "";
@@ -778,9 +817,9 @@ function startApp() {
         <div class="up-top"><b>${esc(sv.name)}</b><small>${pr} ${u}</small></div>
         <div class="up-add">
           <input class="up-in" type="text" inputmode="numeric" autocomplete="off" placeholder="${fmt(dq)}" aria-label="Сколько нужно: ${esc(sv.name)}">
-          <button type="button" class="btn btn-line up-btn">Добавить</button>
+          <button type="button" class="btn btn-line up-btn">Добавить за ${money(priceOf(sv, dq))}</button>
         </div>
-        <div class="up-hint">${fmt(dq)}${NB}${plural(dq, sv.unit)} за ${money(priceOf(sv, dq))}</div>
+        <div class="up-hint" hidden></div>
       </div>`;
     }).join("")}` : "";
     typo(box);
@@ -914,10 +953,11 @@ function startApp() {
     if (e.target.classList.contains("up-in")) {
       const row = e.target.closest(".up-row"), d = e.target.value.replace(/\D/g, "").slice(0, 7);
       e.target.value = d ? fmt(+d) : "";
-      const { sv, q, ok } = upState(row), h = row.querySelector(".up-hint");
-      h.classList.toggle("bad", !ok);
-      h.textContent = ok ? `${fmt(q)}${NB}${plural(q, sv.unit)} за ${money(priceOf(sv, q))}` : q < sv.min ? `Минимум ${fmt(sv.min)}${NB}${plural(sv.min, sv.unit)}` : `Максимум ${fmt(sv.max)}${NB}${plural(sv.max, sv.unit)}`;
-      row.querySelector(".up-btn").disabled = !ok;
+      const { sv, q, ok } = upState(row), h = row.querySelector(".up-hint"), b = row.querySelector(".up-btn");
+      h.hidden = ok;
+      if (!ok) h.textContent = q < sv.min ? `Минимум ${fmt(sv.min)}${NB}${plural(sv.min, sv.unit)}` : `Максимум ${fmt(sv.max)}${NB}${plural(sv.max, sv.unit)}`;
+      b.disabled = !ok;
+      b.textContent = `Добавить за ${money(priceOf(sv, clamp(sv, q)))}`;
       return;
     }
     const id = e.target.dataset.link; if (!id) return;
