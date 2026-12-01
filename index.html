@@ -200,25 +200,26 @@
   .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .opt { min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--white); box-shadow: inset 0 0 0 1.5px var(--hair); font-size: 15px; font-weight: 600; }
   .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .chip { min-height: 58px; padding: 6px 4px; border-radius: var(--r-ctl); background: var(--white); box-shadow: inset 0 0 0 1.5px var(--hair); text-align: center;
+  .chip { min-height: 54px; padding: 6px 4px; border-radius: var(--r-ctl); background: var(--white); box-shadow: inset 0 0 0 1.5px var(--hair); text-align: center;
     transition: box-shadow .15s, background-color .15s; }
   .chip b { display: block; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
   .chip small { display: block; color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
   .opt[aria-pressed="true"], .chip[aria-pressed="true"] { background: rgba(10, 20, 48, .06); box-shadow: inset 0 0 0 2px var(--navy); color: var(--navy); }
   .chip[aria-pressed="true"] small { color: var(--navy); }
-  .own-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; margin-top: 8px;
-    border-radius: var(--r-ctl); background: var(--fill); color: var(--navy); font-size: 16px; font-weight: 600; }
-  .own-btn svg { width: 18px; height: 18px; }
-  .own { display: none; grid-template-columns: 52px minmax(0, 1fr) 52px; gap: 8px; margin-top: 8px; }
-  .svc.own-open .own { display: grid; }
-  .svc.own-open .own-btn { display: none; }
-  .own button { min-height: 52px; border-radius: var(--r-ctl); background: var(--fill); color: var(--navy); font-size: 24px; line-height: 1; }
-  .own button:disabled { opacity: .35; cursor: default; }
-  .own-in { width: 100%; min-width: 0; min-height: 52px; border: 0; border-radius: var(--r-ctl); background: var(--white); box-shadow: inset 0 0 0 2px var(--navy);
-    color: var(--navy); font-size: 20px; font-weight: 700; text-align: center; outline: none; font-variant-numeric: tabular-nums; }
-  .own-in::placeholder { color: #8E8E93; font-size: 16px; font-weight: 500; }
-  .s-err { margin-top: 10px; color: #B3261E; font-size: 15px; font-weight: 600; }
-  .s-act { display: flex; justify-content: flex-end; margin-top: 4px; }
+  .q-label { display: block; margin: 2px 0 8px; color: var(--navy); font-size: 16px; font-weight: 700; }
+  .qty-box { display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; gap: 8px; }
+  .qty-box button { min-height: 56px; border-radius: var(--r-ctl); background: var(--fill); color: var(--navy); font-size: 24px; line-height: 1; }
+  .qty-box button:disabled { opacity: .35; cursor: default; }
+  .qty-in { width: 100%; min-width: 0; min-height: 56px; border: 0; border-radius: var(--r-ctl); background: var(--white); box-shadow: inset 0 0 0 2px var(--navy);
+    color: var(--navy); font-size: 22px; font-weight: 700; text-align: center; outline: none; font-variant-numeric: tabular-nums; transition: box-shadow .15s; }
+  .qty-in::placeholder { color: #8E8E93; font-size: 17px; font-weight: 500; }
+  .qty-in:focus { box-shadow: inset 0 0 0 2px var(--navy), 0 0 0 4px rgba(10, 20, 48, .12); }
+  .q-hint { min-height: 22px; margin-top: 8px; color: var(--muted); font-size: 15px; text-align: center; }
+  .q-hint b { color: var(--navy); }
+  .q-hint.bad { color: #B3261E; font-weight: 600; }
+  .q-or { margin: 16px 0 8px; color: var(--muted); font-size: 15px; }
+  .s-act { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+  .s-act .btn { min-height: 44px; padding: 0 22px; font-size: 15px; }
   .rm { min-height: 44px; padding: 0 2px; color: var(--muted); font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .rm:hover { color: var(--navy); }
 
@@ -354,13 +355,13 @@
 
   <section class="sec alt" id="prices">
     <div class="wrap">
-      <div class="sec-h rv"><h2>Прайс-лист</h2><p>Нажмите на услугу и выберите количество. Сумма посчитается сама.</p></div>
+      <div class="sec-h rv"><h2>Прайс-лист</h2><p>Нажмите на услугу и напишите, сколько нужно. Сумма посчитается сама.</p></div>
       <div class="seg-wrap"><div class="seg" id="seg" role="group" aria-label="Соцсеть"></div></div>
       <div class="shop" id="services">
         <div class="list" id="list"></div>
         <aside class="order empty" id="order" aria-label="Ваш заказ">
           <h3>Ваш заказ</h3>
-          <p class="o-empty">Нажмите на услугу и выберите количество. Здесь появится заказ с итоговой суммой.</p>
+          <p class="o-empty">Нажмите на услугу и напишите, сколько нужно. Здесь появится заказ с итоговой суммой.</p>
           <div class="o-body">
             <div id="o-lines"></div>
             <div id="o-gift"></div>
@@ -378,7 +379,7 @@
     <div class="wrap">
       <div class="sec-h rv"><h2>Как проходит заказ</h2><p>Без регистрации и паролей. Всё общение в WhatsApp.</p></div>
       <ol class="steps rv">
-        <li><h3>Выберите услуги</h3><p>Нажмите на услугу в прайсе и выберите количество. Сумма видна сразу.</p></li>
+        <li><h3>Выберите услуги</h3><p>Нажмите на услугу и напишите нужное количество. Сумма видна сразу.</p></li>
         <li><h3>Напишите в WhatsApp</h3><p>Сообщение с заказом и ссылками соберётся само, останется отправить.</p></li>
         <li><h3>Оплатите через Kaspi</h3><p>Мы подтвердим заказ и подскажем, как оплатить.</p></li>
         <li><h3>Получите результат</h3><p>В среднем от 1 часа до 1 суток.</p></li>
@@ -492,7 +493,7 @@ function startApp() {
   const clamp = (s, q) => Math.min(s.max, Math.max(s.min, q));
   const packsOf = (s) => (s.packages || []).filter((q) => q >= s.min && q <= s.max);
   const defQty = (s) => { const ps = packsOf(s); return ps.includes(1000) ? 1000 : ps.length ? ps[Math.min(2, ps.length - 1)] : s.min; };
-  const niceStep = (q) => q < 10 ? 1 : q < 100 ? 5 : q < 1000 ? 10 : q < 10000 ? 100 : 500;
+  const niceStep = (q) => q < 10 ? 1 : q < 100 ? 5 : q < 1000 ? 50 : q < 10000 ? 500 : 1000;
   const S = (p, s) => PL[p].services[s];
   const svcOf = (l) => S(l.p, l.s);
   const optName = (s, o) => { const v = (s.options || [])[o]; return v ? v.replace(/[^\p{L}\p{N}\s-]/gu, "").trim() : ""; };
@@ -559,7 +560,9 @@ function startApp() {
   function removeLine(id) { lines = lines.filter((l) => l.id !== id); update(); }
   function removeBundle(id) { lines = lines.filter((l) => l.pkg !== id); update(); }
   function step(p, si, dir) {
-    const s = S(p, si), l = solo(p, si) || addSolo(p, si, s.min), base = l.q || s.min;
+    const s = S(p, si);
+    if (!solo(p, si)) { if (dir > 0) addSolo(p, si, s.min); update(); return; }
+    const l = solo(p, si), base = l.q || s.min;
     const st = niceStep(dir > 0 ? base : Math.max(1, base - 1));
     l.q = clamp(s, Math.round((base + dir * st) / st) * st);
     update();
@@ -628,15 +631,16 @@ function startApp() {
         </button>
         <div class="svc-b" id="sb-${si}"><div><div class="svc-in">
           ${s.options ? `<div class="opts">${s.options.map((o, i) => `<button type="button" class="opt" data-o="${i}" aria-pressed="false">${esc(o)}</button>`).join("")}</div>` : ""}
-          <div class="chips">${packsOf(s).map((q) => `<button type="button" class="chip" data-q="${q}" aria-pressed="false"><b>${fmt(q)}</b><small>${money(priceOf(s, q))}</small></button>`).join("")}</div>
-          <button type="button" class="own-btn">${SVG.pen}Выбрать своё количество</button>
-          <div class="own">
-            <button type="button" class="own-m" aria-label="Меньше">−</button>
-            <input class="own-in" type="text" inputmode="numeric" autocomplete="off" aria-label="Своё количество: ${esc(s.name)}" placeholder="от ${fmt(s.min)} до ${fmt(s.max)}">
-            <button type="button" class="own-p" aria-label="Больше">+</button>
+          <label class="q-label" for="q-${pi}-${si}">Напишите, сколько нужно</label>
+          <div class="qty-box">
+            <button type="button" class="q-m" aria-label="Меньше">−</button>
+            <input class="qty-in" id="q-${pi}-${si}" type="text" inputmode="numeric" autocomplete="off" placeholder="Например, ${fmt(defQty(s))}">
+            <button type="button" class="q-p" aria-label="Больше">+</button>
           </div>
-          <div class="s-err" hidden></div>
-          <div class="s-act"><button type="button" class="rm">Убрать из заказа</button></div>
+          <div class="q-hint" aria-live="polite"></div>
+          <div class="q-or">Или выберите готовое</div>
+          <div class="chips">${packsOf(s).map((q) => `<button type="button" class="chip" data-q="${q}" aria-pressed="false"><b>${fmt(q)}</b><small>${money(priceOf(s, q))}</small></button>`).join("")}</div>
+          <div class="s-act" hidden><button type="button" class="btn btn-line done">Готово</button><button type="button" class="rm">Убрать из заказа</button></div>
         </div></div></div>
       </div>`;
     }).join("");
@@ -645,22 +649,23 @@ function startApp() {
   function syncList() {
     $$("#list .svc").forEach((row) => {
       const si = +row.dataset.s, s = S(pi, si), l = solo(pi, si), key = pi + ":" + si;
-      const open = openKey === key, on = !!l, ok = on && lineOk(l);
+      const open = openKey === key, on = !!l, ok = on && lineOk(l), bad = on && !ok;
       row.classList.toggle("on", on);
       row.classList.toggle("open", open);
-      row.classList.toggle("own-open", open && ownKey === key);
       row.querySelector(".svc-h").setAttribute("aria-expanded", String(open));
       row.querySelector(".s-state").textContent = ok ? `${fmt(l.q)}${NB}${plural(l.q, s.unit)} за ${money(priceOf(s, l.q))}` : !on && inBundle(pi, si) ? "Уже есть в пакете" : "";
       row.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(on && +c.dataset.q === l.q)));
       row.querySelectorAll(".opt").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.o === (on ? l.o : pend[key] || 0))));
-      const inp = row.querySelector(".own-in");
+      const inp = row.querySelector(".qty-in");
       if (document.activeElement !== inp) inp.value = on && l.q ? fmt(l.q) : "";
-      row.querySelector(".rm").hidden = !on;
-      const err = row.querySelector(".s-err"), bad = on && !ok;
-      err.hidden = !bad;
-      if (bad) err.textContent = !l.q ? `Введите от ${fmt(s.min)} до ${fmt(s.max)}` : l.q < s.min ? `Минимум ${fmt(s.min)}${NB}${plural(s.min, s.unit)}` : `Максимум ${fmt(s.max)}${NB}${plural(s.max, s.unit)}`;
-      row.querySelector(".own-m").disabled = on && l.q <= s.min;
-      row.querySelector(".own-p").disabled = on && l.q >= s.max;
+      const hint = row.querySelector(".q-hint");
+      hint.classList.toggle("bad", bad);
+      if (ok) hint.innerHTML = `${fmt(l.q)}${NB}${plural(l.q, s.unit)} за <b>${money(priceOf(s, l.q))}</b>`;
+      else if (bad) hint.textContent = !l.q ? `Напишите число от ${fmt(s.min)} до ${fmt(s.max)}` : l.q < s.min ? `Минимум ${fmt(s.min)}${NB}${plural(s.min, s.unit)}` : `Максимум ${fmt(s.max)}${NB}${plural(s.max, s.unit)}`;
+      else hint.textContent = `от ${fmt(s.min)} до ${fmt(s.max)}${NB}${plural(s.max, s.unit)}`;
+      row.querySelector(".s-act").hidden = !on;
+      row.querySelector(".q-m").disabled = !on || l.q <= s.min;
+      row.querySelector(".q-p").disabled = on && l.q >= s.max;
     });
   }
 
@@ -783,17 +788,13 @@ function startApp() {
     if (chip) { addSolo(pi, si, +chip.dataset.q); openKey = null; ownKey = null; update(); return; }
     const opt = e.target.closest(".opt");
     if (opt) { const l = solo(pi, si); if (l) l.o = +opt.dataset.o; else pend[key] = +opt.dataset.o; update(); return; }
-    if (e.target.closest(".own-btn")) {
-      ownKey = key; update();
-      const i = row.querySelector(".own-in"); i.focus(); i.select();
-      return;
-    }
-    if (e.target.closest(".own-m")) { step(pi, si, -1); return; }
-    if (e.target.closest(".own-p")) { step(pi, si, 1); return; }
+    if (e.target.closest(".q-m")) { step(pi, si, -1); return; }
+    if (e.target.closest(".q-p")) { step(pi, si, 1); return; }
+    if (e.target.closest(".done")) { openKey = null; update(); return; }
     if (e.target.closest(".rm")) { const l = solo(pi, si); if (l) { openKey = null; ownKey = null; removeLine(l.id); } }
   });
   $("#list").addEventListener("input", (e) => {
-    if (!e.target.classList.contains("own-in")) return;
+    if (!e.target.classList.contains("qty-in")) return;
     const si = +e.target.closest(".svc").dataset.s, d = e.target.value.replace(/\D/g, "").slice(0, 7);
     e.target.value = d ? fmt(+d) : "";
     if (d) addSolo(pi, si).q = +d;
@@ -801,7 +802,7 @@ function startApp() {
     update();
   });
   $("#list").addEventListener("focusout", (e) => {
-    if (!e.target.classList.contains("own-in")) return;
+    if (!e.target.classList.contains("qty-in")) return;
     const si = +e.target.closest(".svc").dataset.s, s = S(pi, si), l = solo(pi, si); if (!l) return;
     if (!l.q) { lines = lines.filter((x) => x !== l); e.target.value = ""; setTimeout(update, 0); return; }
     const q = clamp(s, l.q);
@@ -811,7 +812,7 @@ function startApp() {
     setTimeout(update, 0);
   });
   $("#list").addEventListener("keydown", (e) => {
-    if (!e.target.classList.contains("own-in") || e.key !== "Enter") return;
+    if (!e.target.classList.contains("qty-in") || e.key !== "Enter") return;
     e.preventDefault(); e.target.blur(); openKey = null; ownKey = null; setTimeout(update, 0);
   });
 
