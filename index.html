@@ -163,7 +163,7 @@
     background: var(--tint); color: var(--navy); font-size: 15px; font-weight: 600; line-height: 1.3; }
   .pk-gift svg { width: 18px; height: 18px; }
   .pk .btn { width: 100%; }
-  .pk-go { display: block; margin-top: 6px; padding: 10px; color: var(--navy); font-size: 15px; font-weight: 600; text-align: center; text-underline-offset: 3px; }
+  .pk-go { display: block; width: 100%; margin-top: 6px; padding: 10px; color: var(--navy); font-size: 15px; font-weight: 600; text-align: center; text-decoration: underline; text-underline-offset: 3px; }
   .dots { display: flex; justify-content: center; gap: 8px; }
   .dots i { width: 7px; height: 7px; border-radius: 50%; background: #C7C7CC; transition: background-color .2s; }
   .dots i.on { background: var(--navy); }
@@ -172,7 +172,7 @@
   /* отдельные услуги */
   .shop { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .shop > * { min-width: 0; }
-  @media (min-width: 900px) { .shop { grid-template-columns: minmax(0, 1fr) 420px; gap: 28px; align-items: start; } }
+  @media (min-width: 900px) { .shop { grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; align-items: start; } }
   .list { overflow: hidden; border-radius: var(--r-card); background: var(--white); box-shadow: var(--shadow); }
   .svc { transition: background-color .2s; }
   .svc + .svc { box-shadow: 0 -1px 0 var(--hair); }
@@ -227,13 +227,45 @@
 
   /* заказ */
   .order { padding: 24px 20px; border-radius: var(--r-card); background: var(--white); box-shadow: var(--shadow); }
-  @media (min-width: 900px) { .order { position: sticky; top: calc(var(--head) + 80px); max-height: calc(100vh - var(--head) - 100px); overflow: auto; padding: 28px; } }
-  .o-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-  .order h3 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
-  .o-count { color: var(--muted); font-size: 15px; text-align: right; }
-  .o-empty { margin: 10px 0 0; color: var(--muted); font-size: 16px; }
+  @media (min-width: 900px) { .order { padding: 32px; } }
+  .o-empty p { margin: 0; color: var(--muted); font-size: 17px; }
+  .o-empty .btn { margin-top: 16px; }
   .order:not(.empty) .o-empty, .order.empty .o-body { display: none; }
-  @media (max-width: 899px) { .order.empty { display: none; } }
+  .o-body > .o-sec:first-child { padding-top: 0; }
+
+  /* сводка заказа справа (компьютер) */
+  .cart { padding: 24px 22px; border-radius: var(--r-card); background: var(--white); box-shadow: var(--shadow); }
+  @media (max-width: 899px) { .cart { display: none; } }
+  @media (min-width: 900px) { .cart { position: sticky; top: calc(var(--head) + 80px); } }
+  .cart-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .cart h3 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+  .cart-count { color: var(--muted); font-size: 15px; text-align: right; }
+  .c-empty { margin: 10px 0 0; color: var(--muted); font-size: 16px; }
+  .cart.empty .cart-body, .cart:not(.empty) .c-empty { display: none; }
+  .cart-list { margin: 14px 0 0; padding: 0; list-style: none; }
+  .cart-list li { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 12px 0; }
+  .cart-list li + li { box-shadow: 0 -1px 0 var(--hair); }
+  .cart-list .nm { display: flex; gap: 10px; min-width: 0; font-size: 16px; font-weight: 600; line-height: 1.3; }
+  .cart-list .nm .ico { width: 16px; height: 16px; margin-top: 2px; color: var(--c); }
+  .cart-list small { display: block; color: var(--muted); font-size: 15px; font-weight: 400; }
+  .cart-list b { color: var(--navy); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .cart .gift { margin-top: 10px; }
+  .cart .total { margin: 16px 0; padding-top: 16px; box-shadow: 0 -1px 0 var(--hair); }
+  .cart .btn { width: 100%; }
+
+  /* отдельный экран «Оформление заказа» */
+  .co { min-height: 100vh; padding: 12px 0 calc(120px + env(safe-area-inset-bottom)); background: var(--alt); }
+  @media (min-width: 900px) { .co { padding: 36px 0 96px; } }
+  .co-wrap { max-width: 680px; }
+  .co-back { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-left: -8px; padding: 0 10px 0 6px; border-radius: 10px;
+    color: var(--navy); font-size: 16px; font-weight: 600; }
+  .co-back svg { width: 20px; height: 20px; }
+  .co-back:hover { background: var(--tint); }
+  .co-title { margin: 10px 0 4px; font-size: 32px; font-weight: 700; line-height: 1.1; letter-spacing: -.025em; }
+  @media (min-width: 900px) { .co-title { font-size: 40px; } }
+  .co-count { min-height: 24px; margin: 0 0 20px; color: var(--muted); font-size: 16px; }
+  body.co-open main, body.co-open footer { display: none; }
+  body.co-open .nav { visibility: hidden; }
 
   /* шаги: 1 услуги, 2 ссылки, 3 итог */
   .o-sec { padding-top: 26px; }
@@ -345,6 +377,9 @@
   .bar .btn { padding: 0 22px; }
   .bar.empty .bar-info { display: none; }
   .bar.empty .btn { flex: 1; }
+  #bar-go { display: none; }
+  .bar.go #bar-go { display: inline-flex; }
+  .bar.go #bar-wa { display: none; }
 
   /* уведомление снизу, над кнопкой заказа: не перекрывает шапку */
   .toast { position: fixed; bottom: calc(86px + env(safe-area-inset-bottom)); left: 50%; z-index: 50; width: max-content; max-width: calc(100vw - 32px);
@@ -390,27 +425,14 @@
       <div class="seg-wrap"><div class="seg" id="seg" role="group" aria-label="Соцсеть"></div></div>
       <div class="shop" id="services">
         <div class="list" id="list"></div>
-        <aside class="order empty" id="order" aria-label="Ваш заказ">
-          <div class="o-head"><h3>Ваш заказ</h3><span class="o-count" id="o-count"></span></div>
-          <p class="o-empty">Нажмите на услугу и напишите, сколько нужно. Здесь появится заказ с итоговой суммой.</p>
-          <div class="o-body">
-            <div class="o-sec">
-              <div class="o-st"><i>1</i>Услуги и количество</div>
-              <div id="o-lines"></div>
-              <div id="o-gift"></div>
-              <div class="up" id="o-up"></div>
-            </div>
-            <div class="o-sec">
-              <div class="o-st"><i>2</i>Ссылки</div>
-              <p class="o-sub">Для каждой услуги своя. Можно прислать позже в чате.</p>
-              <div id="o-links"></div>
-            </div>
-            <div class="o-sec">
-              <div class="o-st"><i>3</i>Итог и отправка</div>
-              <div class="total"><span>Итого</span><b id="o-total"></b></div>
-              <a class="btn btn-cta" id="o-wa" target="_blank" rel="noopener"><span class="ico" data-icon="whatsapp"></span>Заказать в WhatsApp</a>
-              <p class="o-note">Пароль не нужен. Профиль должен быть открытым.</p>
-            </div>
+        <aside class="cart empty" id="cart" aria-label="Ваш заказ">
+          <div class="cart-head"><h3>Ваш заказ</h3><span class="cart-count" id="cart-count"></span></div>
+          <p class="c-empty">Нажмите на услугу и напишите, сколько нужно. Здесь появится ваш заказ.</p>
+          <div class="cart-body">
+            <ul class="cart-list" id="cart-list"></ul>
+            <div id="cart-gift"></div>
+            <div class="total"><span>Итого</span><b id="cart-total"></b></div>
+            <button class="btn btn-cta" id="cart-go" type="button">Оформить заказ</button>
           </div>
         </aside>
       </div>
@@ -451,11 +473,42 @@
 
 </main>
 
+<section class="co" id="checkout" hidden aria-labelledby="co-title">
+  <div class="wrap co-wrap">
+    <button class="co-back" id="co-back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Назад к прайсу</button>
+    <h2 class="co-title" id="co-title">Оформление заказа</h2>
+    <p class="co-count" id="o-count"></p>
+    <div class="order empty" id="order">
+      <div class="o-empty"><p>В заказе пока ничего нет.</p><button class="btn btn-line" id="co-empty-back" type="button">Выбрать услуги</button></div>
+      <div class="o-body">
+        <div class="o-sec">
+          <div class="o-st"><i>1</i>Услуги и количество</div>
+          <div id="o-lines"></div>
+          <div id="o-gift"></div>
+          <div class="up" id="o-up"></div>
+        </div>
+        <div class="o-sec">
+          <div class="o-st"><i>2</i>Ссылки</div>
+          <p class="o-sub">Для каждой услуги своя. Можно прислать позже в чате.</p>
+          <div id="o-links"></div>
+        </div>
+        <div class="o-sec">
+          <div class="o-st"><i>3</i>Итог и отправка</div>
+          <div class="total"><span>Итого</span><b id="o-total"></b></div>
+          <a class="btn btn-cta" id="o-wa" target="_blank" rel="noopener"><span class="ico" data-icon="whatsapp"></span>Отправить заказ в WhatsApp</a>
+          <p class="o-note">Пароль не нужен. Профиль должен быть открытым.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer><div class="wrap"><span id="f-copy">© SMM UP</span><span>Цены в тенге. Оплата через Kaspi.</span></div></footer>
 
 <div class="bar empty" id="bar">
   <div class="bar-in">
     <button class="bar-info" id="bar-info" type="button" aria-label="Перейти к заказу"><b id="bar-total"></b><span id="bar-what"></span></button>
+    <button class="btn btn-cta" id="bar-go" type="button">Оформить</button>
     <a class="btn btn-cta" id="bar-wa" target="_blank" rel="noopener"><span class="ico" data-icon="whatsapp"></span><span class="t">Написать в WhatsApp</span></a>
   </div>
 </div>
@@ -539,6 +592,7 @@ function startApp() {
   // ---------- состояние ----------
   let pi = 0, openKey = null, ownKey = null, uid = 0, lines = [];
   const pend = {}; // тип реакций, выбранный до количества
+  let coOpen = false, savedY = 0; // открыт ли экран оформления и где был прайс
   const gift = { link: "", touched: false };
   const giftP = C.gift ? PL.findIndex((p) => p.id === C.gift.platform) : -1;
   const lineOk = (l) => { const s = svcOf(l); return l.q >= s.min && l.q <= s.max; };
@@ -603,7 +657,7 @@ function startApp() {
   }
   const groupSum = (g) => g.lines.reduce((a, l) => a + (lineOk(l) ? priceOf(svcOf(l), l.q) : 0), 0);
   const changed = (g) => g.lines.some((l) => l.orig != null && l.q !== l.orig);
-  function update() { syncList(); syncBundles(); renderOrder(); renderBar(); }
+  function update() { syncList(); syncBundles(); renderOrder(); renderCart(); renderBar(); }
 
   // ---------- переключатель соцсетей ----------
   function renderSeg() {
@@ -623,7 +677,7 @@ function startApp() {
         <ul>${bItems(pi, k).map((x) => `<li><span>${esc(titleOf(S(pi, x.s), x.o))}</span><b>${fmt(x.q)}</b></li>`).join("")}</ul>
         ${gifted ? `<div class="pk-gift">${SVG.gift}<span>+ ${esc(C.gift.text)} в подарок</span></div>` : ""}
         <button class="btn btn-cta pk-btn" type="button" data-k="${k}">Выбрать пакет</button>
-        <a class="pk-go" href="#order" hidden>Перейти к заказу</a>
+        <button class="pk-go" type="button" hidden>Оформить заказ</button>
       </article>`;
     }).join("");
     $("#dots").innerHTML = bs.map(() => "<i></i>").join("");
@@ -844,24 +898,81 @@ function startApp() {
     out.push(`Итого: ${money(total())}`);
     return out.join("\n");
   }
+  // сводка справа (на компьютере): только список и сумма, без полей
+  function renderCart() {
+    const n = lines.length, t = total();
+    $("#cart").classList.toggle("empty", !n);
+    $("#cart-count").textContent = orderLabel();
+    $("#cart-list").innerHTML = groups().map((g) => {
+      const p = PL[g.p], ic = `<span class="ico" style="--m:${ICON(p.icon)};--c:${p.color}"></span>`;
+      if (g.pkg) {
+        const b = p.bundles[+g.pkg.split(":")[1]], k = g.lines.length;
+        return `<li><span class="nm">${ic}<span>Пакет «${esc(b.name)}»${changed(g) ? ", изменён" : ""}<small>${esc(p.name)}, ${k}${NB}${plural(k, ["услуга", "услуги", "услуг"])}</small></span></span><b>${money(groupSum(g))}</b></li>`;
+      }
+      return g.lines.map((l) => {
+        const s = svcOf(l), ok = lineOk(l);
+        return `<li><span class="nm">${ic}<span>${esc(titleOf(s, l.o))}<small>${ok ? `${fmt(l.q)}${NB}${plural(l.q, s.unit)}` : "поправьте количество"}</small></span></span><b>${ok ? money(priceOf(s, l.q)) : "—"}</b></li>`;
+      }).join("");
+    }).join("");
+    $("#cart-gift").innerHTML = C.gift && n ? (giftOn()
+      ? `<div class="gift"><div class="gift-t">${SVG.gift}<span>${glue(`Подарок: ${esc(C.gift.text)}`)}</span></div></div>`
+      : `<div class="gift"><div class="gift-t">${SVG.gift}<span>${glue(`Ещё ${money(Math.max(0, C.gift.from - t))} до подарка: ${esc(C.gift.text)}`)}</span></div><div class="gift-bar"><i style="width:${Math.min(100, (t / C.gift.from) * 100).toFixed(1)}%"></i></div></div>`) : "";
+    $("#cart-total").textContent = money(t);
+    typo($("#cart"));
+  }
+  // нижняя полоса на телефоне: пусто → «Написать», есть заказ → «Оформить», на экране оформления → «Отправить»
   function renderBar() {
-    const n = lines.length, ok = allOk();
+    const n = lines.length, ok = allOk(), b = $("#bar-wa");
     $("#bar").classList.toggle("empty", !n);
+    $("#bar").classList.toggle("go", n > 0 && !coOpen);
     $("#bar-total").textContent = money(total());
     $("#bar-what").textContent = orderLabel();
-    $("#bar-wa .t").textContent = n ? "Заказать" : "Написать в WhatsApp";
-    const msg = n ? orderText() : GENERIC;
-    [$("#bar-wa"), $("#o-wa")].forEach((a) => {
-      const dis = n > 0 && !ok;
-      a.setAttribute("aria-disabled", String(dis));
-      if (dis) a.removeAttribute("href"); else a.href = wa(msg);
-    });
+    $("#bar-info").setAttribute("aria-label", coOpen ? "К итогу заказа" : "Открыть оформление заказа");
+    b.querySelector(".t").textContent = n ? "Отправить" : "Написать в WhatsApp";
+    const dis = n > 0 && !ok;
+    b.setAttribute("aria-disabled", String(dis));
+    if (dis) b.removeAttribute("href"); else b.href = wa(n ? orderText() : GENERIC);
+    const o = $("#o-wa");
+    o.setAttribute("aria-disabled", String(!ok));
+    if (ok) o.href = wa(orderText()); else o.removeAttribute("href");
   }
+
+  // ---------- экран оформления ----------
+  const jump = (y) => window.scrollTo({ top: y, behavior: "instant" });
+  function showCheckout() {
+    if (coOpen) return;
+    coOpen = true; savedY = scrollY;
+    document.body.classList.add("co-open");
+    $("#checkout").hidden = false;
+    update();
+    jump(0);
+  }
+  function hideCheckout() {
+    if (!coOpen) return;
+    coOpen = false;
+    document.body.classList.remove("co-open");
+    $("#checkout").hidden = true;
+    update();
+    jump(savedY);
+  }
+  function openCheckout() {
+    if (!lines.length) return;
+    if (location.hash !== "#checkout") history.pushState({ co: 1 }, "", "#checkout");
+    showCheckout();
+  }
+  function closeCheckout() {
+    if (history.state && history.state.co) history.back();
+    else { history.replaceState(null, "", location.pathname + location.search); hideCheckout(); }
+  }
+  addEventListener("popstate", () => { if (location.hash === "#checkout" && lines.length) showCheckout(); else hideCheckout(); });
 
   // ---------- события ----------
   ["#seg", "#seg2"].forEach((id) => $(id).addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && +b.dataset.i !== pi) setPlatform(+b.dataset.i); }));
   $("#nets").addEventListener("click", (e) => { const b = e.target.closest(".net"); if (b) setPlatform(+b.dataset.i, { scroll: true }); });
-  $("#pk-row").addEventListener("click", (e) => { const b = e.target.closest(".pk-btn"); if (b) toggleBundle(+b.dataset.k); });
+  $("#pk-row").addEventListener("click", (e) => {
+    if (e.target.closest(".pk-go")) { openCheckout(); return; }
+    const b = e.target.closest(".pk-btn"); if (b) toggleBundle(+b.dataset.k);
+  });
   $("#pk-row").addEventListener("scroll", () => requestAnimationFrame(syncDots), { passive: true });
 
   $("#list").addEventListener("click", (e) => {
@@ -948,7 +1059,11 @@ function startApp() {
     else { const l = lines.find((x) => x.id === +id); if (!l) return; l.link = e.target.value; l.touched = true; mirrorFrom(l); }
     renderBar();
   });
-  $("#bar-info").addEventListener("click", () => $("#order").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }));
+  $("#bar-info").addEventListener("click", () => { if (!coOpen) openCheckout(); else $("#o-total").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); });
+  $("#bar-go").addEventListener("click", openCheckout);
+  $("#cart-go").addEventListener("click", openCheckout);
+  $("#co-back").addEventListener("click", closeCheckout);
+  $("#co-empty-back").addEventListener("click", closeCheckout);
 
   let toastT;
   function toast(msg) {
@@ -981,6 +1096,7 @@ function startApp() {
   if (C.gift) faq.splice(Math.min(4, faq.length), 0, { q: "Есть ли подарки?", a: `Да. При заказе от ${money(C.gift.from)} дарим ${C.gift.text}.` });
   $("#faq-list").innerHTML = faq.map((x) => `<details><summary><span>${esc(x.q)}</span>${SVG.chev}</summary><p class="a">${esc(x.a)}</p></details>`).join("");
 
+  if (location.hash === "#checkout") history.replaceState(null, "", location.pathname + location.search); // при загрузке заказ пустой
   const h = PL.findIndex((p) => "#" + p.id === location.hash);
   setPlatform(h >= 0 ? h : 0, { silent: true });
   typo(document.body);
