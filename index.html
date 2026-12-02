@@ -350,7 +350,7 @@
       <ol class="steps rv">
         <li><h3>Выберите услугу</h3><p>Соцсеть, услуга и количество. Цена видна сразу.</p></li>
         <li><h3>Вставьте ссылку</h3><p>На профиль или публикацию. Можно прислать позже в чате.</p></li>
-        <li><h3>Отправьте в WhatsApp</h3><p>Сообщение с заказом соберётся само. Мы подтвердим заказ и подскажем, как оплатить через Kaspi.</p></li>
+        <li><h3>Отправьте в WhatsApp</h3><p>Сообщение с заказом соберётся само, в нём будет сумма и ссылка на оплату Kaspi Pay.</p></li>
         <li><h3>Получите результат</h3><p>В среднем от 1 часа до 1 суток.</p></li>
       </ol>
     </div>
@@ -554,15 +554,24 @@ function startApp() {
     const n = allLines().length;
     return n ? `${n}${NB}${plural(n, ["услуга", "услуги", "услуг"])}${giftOn() ? " и подарок" : ""}` : "";
   }
+  // Оформление для WhatsApp: *жирный*, разделители, ссылка на оплату Kaspi Pay внизу
+  const LINE = "━━━━━━━━━━━━━━";
+  function payBlock(sum) {
+    const out = [LINE, `*Итого к оплате: ${money(sum)}*`];
+    if (C.kaspi) out.push("", "💳 *Оплата через Kaspi Pay:*", C.kaspi);
+    return out;
+  }
   function orderText() {
-    const out = ["Здравствуйте! Хочу заказать:", ""];
+    const out = ["Здравствуйте! 👋", "Хочу оформить заказ в *" + C.brand + "*:", ""];
     allLines().forEach((l, i) => {
       const s = S(l.p, l.s);
-      out.push(`${i + 1}. ${PL[l.p].name}, ${titleOf(s, l.o)}: ${fmt(l.q)} (${money(priceOf(s, l.q))})`, `Ссылка: ${(l.link || "").trim() || "пришлю в чате"}`, "");
+      out.push(`*${i + 1}. ${PL[l.p].name}: ${titleOf(s, l.o)}*`,
+        `▫️ Количество: ${fmt(l.q)}`,
+        `▫️ Сумма: ${money(priceOf(s, l.q))}`,
+        `▫️ Ссылка: ${(l.link || "").trim() || "пришлю в чате"}`, "");
     });
-    if (giftOn()) out.push(`Подарок: ${C.gift.text} (ссылку пришлю в чате)`, "");
-    out.push(`Итого: ${money(total())}`);
-    return out.join("\n");
+    if (giftOn()) out.push(`🎁 Подарок: ${C.gift.text} (ссылку пришлю в чате)`, "");
+    return out.concat(payBlock(total())).join("\n");
   }
 
   // ---------- кнопка внизу экрана (телефон) ----------
@@ -581,12 +590,12 @@ function startApp() {
   // ---------- пакеты: заказ одной кнопкой ----------
   function bundleText(p, k) {
     const b = PL[p].bundles[k], price = bPrice(p, k);
-    const out = [`Здравствуйте! Хочу заказать пакет «${b.name}» для ${PL[p].name}:`, ""];
-    bItems(p, k).forEach((x) => out.push(`${titleOf(S(p, x.s), x.o)}: ${fmt(x.q)}`));
-    out.push("", `Итого: ${money(price)}`);
-    if (C.gift && price >= C.gift.from) out.push(`Подарок: ${C.gift.text}`);
-    out.push("Ссылки пришлю в чате.");
-    return out.join("\n");
+    const out = ["Здравствуйте! 👋", `Хочу заказать пакет *«${b.name}»* для *${PL[p].name}*:`, ""];
+    bItems(p, k).forEach((x) => out.push(`▫️ ${titleOf(S(p, x.s), x.o)}: ${fmt(x.q)}`));
+    out.push("", "Ссылки пришлю в чате.");
+    if (C.gift && price >= C.gift.from) out.push(`🎁 Подарок: ${C.gift.text}`);
+    out.push("");
+    return out.concat(payBlock(price)).join("\n");
   }
   function renderBundles() {
     const bs = PL[pi].bundles || [];
